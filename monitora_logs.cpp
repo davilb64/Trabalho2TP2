@@ -5,48 +5,34 @@
 #include <string>
 #include <vector>
 
-std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
-    std::vector<std::string> caminhos_logs;
+// func. auxiliar para as outras
+static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
+    std::vector<std::string> linhas;
 
-    if (nome_arquivo.empty()) {
-        return caminhos_logs;
+    if (caminho.empty()) {
+        return linhas;
     }
 
-    std::ifstream arquivo(nome_arquivo);
+    std::ifstream arquivo(caminho);
 
     if (!arquivo.is_open()) {
-        return caminhos_logs;
+        return linhas;
     }
 
     std::string linha;
     while (std::getline(arquivo, linha)) {
         if (!linha.empty()) {
-            caminhos_logs.push_back(linha);
+            linhas.push_back(linha);
         }
     }
 
-    return caminhos_logs;
+    return linhas;
+}
+
+std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
+    return ler_linhas_arquivo(nome_arquivo);
 }
 
 std::vector<std::string> ler_log(const std::string& nome_log) {
-    std::vector<std::string> log_transcrito;
-
-    if (nome_log.empty()) {
-        return log_transcrito;
-    }
-
-    std::ifstream log(nome_log);
-
-    if (!log.is_open()) {
-        return log_transcrito;
-    }
-
-    std::string linha;
-    while (std::getline(log, linha)) {
-        if (!linha.empty()) {
-            log_transcrito.push_back(linha);
-        }
-    }
-
-    return log_transcrito;
+    return ler_linhas_arquivo(nome_log);
 }
