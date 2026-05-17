@@ -10,7 +10,7 @@ TEST(MonitorLogsTest, RetornaVazioSeIndiceNaoExistir) {
 }
 
 TEST(MonitorLogsTest, LeCaminhosDoArquivoComSucesso) {
-    std::vector<std::string> resultado = ler_indice_logs("logs.txt");
+    std::vector<std::string> resultado = ler_indice_logs("Logs/logs.txt");
     EXPECT_FALSE(resultado.empty());
-    EXPECT_EQ(resultado.size(), 2);
+    EXPECT_EQ(resultado.size(), 2); // teste funciona se atualizado a quantidade de logs no arquivo logs.txt
 }
