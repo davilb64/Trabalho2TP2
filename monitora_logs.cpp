@@ -22,6 +22,9 @@ static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
 
     std::string linha;
     while (std::getline(arquivo, linha)) {
+        if (!linha.empty() && linha.back() == '\r') {
+            linha.pop_back();
+        }
         if (!linha.empty()) {
             linhas.push_back(linha);
         }
@@ -35,7 +38,16 @@ std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
 }
 
 std::vector<std::string> ler_log(const std::string& nome_log) {
-    return ler_linhas_arquivo(nome_log);
+    std::vector<std::string> linhas_cruas = ler_linhas_arquivo(nome_log);
+    std::vector<std::string> linhas_validas;
+
+    for (const std::string& linha : linhas_cruas) {
+        if (validar_formato_linha(linha)) {
+            linhas_validas.push_back(linha);
+        }
+    }
+
+    return linhas_validas;
 }
 
 bool validar_formato_linha(const std::string& linha) {

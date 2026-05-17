@@ -45,6 +45,6 @@ TEST(MonitorLogsTest, RejeitaLinhaForaDoPadraoRegex) {
 
 // Teste R4: Ler log deve ignorar linhas com regex quebrado
 TEST(MonitorLogsTest, LerLogIgnoraLinhasForaDoPadrao) {
-    std::vector<std::string> resultado = ler_log("Logs/log_sujo.txt");
+    std::vector<std::string> resultado = ler_log("Logs/pastaLogs1/log_sujo");
     EXPECT_EQ(resultado.size(), 1);
 }
