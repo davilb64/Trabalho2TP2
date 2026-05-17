@@ -1,30 +1,29 @@
 // Copyright 2026 Davi Lopes Brito
 
+#include "monitora_logs.hpp"
+#include <fstream>
 #include <string>
 #include <vector>
-#include <fstream>
-#include <iostream>
 
-std::vector<std::string> ler_indice_logs(const std::string& nomeArquivo) {
-    std::vector<std::string> caminhosLogs;
+std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
+    std::vector<std::string> caminhos_logs;
 
-    if (nomeArquivo.empty()) {
-        return caminhosLogs;
+    if (nome_arquivo.empty()) {
+        return caminhos_logs;
     }
 
-    std::ifstream arquivo(nomeArquivo);
+    std::ifstream arquivo(nome_arquivo);
 
-    if (!arquivo.is_open()) { // Arquivo não encontrado
-        return caminhosLogs;
+    if (!arquivo.is_open()) { // retorna vazio se não existe arquivo de localização dos logs
+        return caminhos_logs;
     }
 
     std::string linha;
     while (std::getline(arquivo, linha)) {
         if (!linha.empty()) {
-            caminhosLogs.push_back(linha);
+            caminhos_logs.push_back(linha);
         }
     }
 
-    arquivo.close();
-    return caminhosLogs;
+    return caminhos_logs;
 }
