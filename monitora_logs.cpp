@@ -2,9 +2,9 @@
 
 #include "./monitora_logs.hpp"
 #include <fstream>
+#include <regex>  // NOLINT(build/c++11)
 #include <string>
 #include <vector>
-#include <regex>  // NOLINT(build/c++11)
 
 // funcao auxiliar para as demais
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
