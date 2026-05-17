@@ -29,5 +29,24 @@ std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
 }
 
 std::vector<std::string> ler_log(const std::string& nome_log) {
-    return {};
+    std::vector<std::string> log_transcrito;
+
+    if (nome_log.empty()) {
+        return log_transcrito;
+    }
+
+    std::ifstream log(nome_log);
+
+    if (!log.is_open()) {
+        return log_transcrito;
+    }
+
+    std::string linha;
+    while (std::getline(log, linha)) {
+        if (!linha.empty()) {
+            log_transcrito.push_back(linha);
+        }
+    }
+
+    return log_transcrito;
 }
