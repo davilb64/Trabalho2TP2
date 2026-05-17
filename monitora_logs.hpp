@@ -17,7 +17,7 @@
 * Um std::vector de strings, onde cada elemento é uma linha do arquivo lido.
 * Retorna um vetor vazio se o arquivo não existir.
 * Assertiva de entrada
-* nome_arquivo não deve ser uma string vazia.
+* !ler_indice_logs.empty()
 ******/
 std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo);
 
@@ -32,9 +32,24 @@ std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo);
 * Um std::vector de strings, onde cada elemento é uma linha do arquivo lido.
 * Retorna um vetor vazio se o arquivo não existir.
 * Assertiva de entrada
-* nome_log não deve ser uma string vazia.
+* !nome_log.empty()
 ******/
 std::vector<std::string> ler_log(const std::string& nome_log);
+
+
+/****
+* Função: validar_formato_linha
+* Descrição
+* Verifica se a string fornecida obedece à expressão regular.
+* A linha deve conter uma data válida, hora válida e uma string de até 100 caracteres.
+* Parâmetros
+* linha - referência constante para a string da linha a ser validada.
+* Valor retornado
+* Retorna true se a linha estiver no formato correto, e false caso contrário.
+* Assertiva de entrada
+* !linha.empty()
+******/
+bool validar_formato_linha(const std::string& linha);
 
 
 #endif  // MONITORA_LOGS_HPP_

@@ -29,3 +29,12 @@ TEST(MonitorLogsTest, LeLinhasDoLogComSucesso) {
     std::vector<std::string> log_transcrito = ler_log("Logs/pastaLogs1/log1.txt");
     EXPECT_FALSE(log_transcrito.empty());
 }
+
+// Teste R4: Linha com formato Regex incorreto
+TEST(MonitorLogsTest, RejeitaLinhaForaDoPadraoRegex) {
+    bool valido1 = validar_formato_linha("16/1/202613:27Log_colado");
+    EXPECT_FALSE(valido1);
+
+    bool valido2 = validar_formato_linha("Isso aqui e uma receita de bolo");
+    EXPECT_FALSE(valido2);
+}

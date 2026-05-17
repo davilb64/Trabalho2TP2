@@ -36,3 +36,7 @@ std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
 std::vector<std::string> ler_log(const std::string& nome_log) {
     return ler_linhas_arquivo(nome_log);
 }
+
+bool validar_formato_linha(const std::string& linha) {
+    return true;
+}
