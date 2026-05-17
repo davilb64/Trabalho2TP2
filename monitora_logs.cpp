@@ -4,12 +4,13 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <regex>  // NOLINT(build/c++11)
 
-// func. auxiliar para as outras
+// funcao auxiliar para as demais
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     std::vector<std::string> linhas;
 
-    if (caminho.empty()) {
+    if (caminho.empty()) {  // assertiva de entrada
         return linhas;
     }
 
@@ -38,5 +39,12 @@ std::vector<std::string> ler_log(const std::string& nome_log) {
 }
 
 bool validar_formato_linha(const std::string& linha) {
-    return true;
+    if (linha.empty()) {  // assertiva de entrada
+        return false;
+    }
+
+    static const std::regex padrao(
+        R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)");
+
+    return std::regex_match(linha, padrao);
 }

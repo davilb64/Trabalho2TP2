@@ -1,7 +1,7 @@
 # Variáveis de compilação
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall
-COVERAGE_FLAGS = -fprofile-arcs -ftest-coverage
+COVERAGE_FLAGS =
 GTEST_FLAGS = -lgtest -lgtest_main -pthread
 
 # Arquivos
