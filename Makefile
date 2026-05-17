@@ -15,7 +15,7 @@ EXEC = testa_monitora_logs
 all: $(EXEC)
 	./$(EXEC)
 
-# caompila os testes
+# compila os testes
 compile: $(EXEC)
 
 # teste
