@@ -42,3 +42,9 @@ TEST(MonitorLogsTest, RejeitaLinhaForaDoPadraoRegex) {
         validar_formato_linha("Isso aqui e uma receita de bolo");
     EXPECT_FALSE(valido2);
 }
+
+// Teste R4: Ler log deve ignorar linhas com regex quebrado
+TEST(MonitorLogsTest, LerLogIgnoraLinhasForaDoPadrao) {
+    std::vector<std::string> resultado = ler_log("Logs/log_sujo.txt");
+    EXPECT_EQ(resultado.size(), 1);
+}
