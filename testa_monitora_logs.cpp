@@ -3,14 +3,29 @@
 #include <gtest/gtest.h>
 #include "./monitora_logs.hpp"
 
-// Teste R1: Arquivo não existe
+// Teste R1: Arquivo logs.txt não existe
 TEST(MonitorLogsTest, RetornaVazioSeIndiceNaoExistir) {
-    std::vector<std::string> resultado = ler_indice_logs("arquivo_inexistente.txt");
+    std::vector<std::string> resultado =
+        ler_indice_logs("arquivo_inexistente.txt");
     EXPECT_TRUE(resultado.empty());
 }
 
+// Teste R1: Arquivo logs.txt lido com sucesso
 TEST(MonitorLogsTest, LeCaminhosDoArquivoComSucesso) {
     std::vector<std::string> resultado = ler_indice_logs("Logs/logs.txt");
     EXPECT_FALSE(resultado.empty());
-    EXPECT_EQ(resultado.size(), 2); // teste funciona se atualizado a quantidade de logs no arquivo logs.txt
+    EXPECT_EQ(resultado.size(), 2);  // qtd logs
+}
+
+
+// Teste R2: Arquivo de log referenciado não existe
+TEST(MonitorLogsTest, RetornaVazioSeLogNaoExistir) {
+    std::vector<std::string> log_transcrito = ler_log("Logs/arquivo_inexistente.txt");
+    EXPECT_TRUE(log_transcrito.empty());
+}
+
+// Teste R3: Arquivo de log referenciado aberto
+TEST(MonitorLogsTest, LeLinhasDoLogComSucesso) {
+    std::vector<std::string> log_transcrito = ler_log("Logs/pastaLogs1/log1.txt");
+    EXPECT_FALSE(log_transcrito.empty());
 }
