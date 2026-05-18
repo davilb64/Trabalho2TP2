@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-static const char kLogRegexPattern[] =
+static constexpr char kLogRegexPattern[] =
     R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)";
 
 struct ComponentesLog {
@@ -19,7 +19,7 @@ struct ComponentesLog {
     std::string info;
 };
 
-// Função auxiliar para as demais
+// Função auxiliar de leitura
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     std::vector<std::string> linhas;
 
@@ -46,6 +46,21 @@ static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     return linhas;
 }
 
+// funcao auxiliar de escrita
+static void escrever_linhas_arquivo(const std::string& caminho,
+    const std::vector<std::string>& linhas) {
+    if (caminho.empty()) {
+        return;
+    }
+
+    std::ofstream arquivo(caminho);
+    if (arquivo.is_open()) {
+        for (const std::string& linha : linhas) {
+            arquivo << linha << "\n";
+        }
+    }
+}
+
 // converte os pedaços da string para a struct ComponentesLog
 static bool mapear_linha_log(const std::string& linha,
     ComponentesLog* componentes) {
@@ -67,7 +82,7 @@ static bool mapear_linha_log(const std::string& linha,
     return true;
 }
 
-// Função auxiliar estática que une as validações (Regex + Data + Hora)
+// funcao auxiliar que une as validações (Regex + Data + Hora)
 static bool linha_valida_completa(const std::string& linha) {
     if (linha.empty()) {
         return false;
@@ -215,11 +230,5 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
         }
     }
 
-    std::ofstream arquivo(caminho_destino);
-    if (arquivo.is_open()) {
-        for (const std::string& linha : cache) {
-            arquivo << linha << "\n";
-        }
-    }
+    escrever_linhas_arquivo(caminho_destino, cache);
 }
-
