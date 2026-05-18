@@ -33,6 +33,40 @@ static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     return linhas;
 }
 
+// Função auxiliar estática que une as validações (Regex + Data + Hora)
+static bool linha_valida_completa(const std::string& linha) {
+    if (linha.empty()) {
+        return false;
+    }
+
+    static const std::regex padrao(
+        R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)");
+
+    std::smatch matches;
+
+    if (!std::regex_match(linha, matches, padrao)) {
+        return false;
+    }
+
+    int dia = std::stoi(matches[1].str());
+    int mes = std::stoi(matches[2].str());
+    int ano = std::stoi(matches[3].str());
+
+    int hora = std::stoi(matches[4].str());
+    int minuto = std::stoi(matches[5].str());
+    int segundo = std::stoi(matches[6].str());
+
+    if (!validar_data(dia, mes, ano)) {
+        return false;
+    }
+
+    if (!validar_hora(hora, minuto, segundo)) {
+        return false;
+    }
+
+    return true;
+}
+
 std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
     return ler_linhas_arquivo(nome_arquivo);
 }
@@ -44,13 +78,15 @@ std::vector<std::string> ler_log(const std::string& nome_log) {
     linhas_validas.reserve(linhas_cruas.size());
 
     for (const std::string& linha : linhas_cruas) {
-        if (validar_formato_linha(linha)) {
+        if (linha_valida_completa(linha)) {
             linhas_validas.push_back(linha);
         }
     }
 
     return linhas_validas;
 }
+
+
 
 bool validar_formato_linha(const std::string& linha) {
     if (linha.empty()) {  // Assertiva de entrada

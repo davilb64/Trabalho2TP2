@@ -45,7 +45,7 @@ TEST(MonitorLogsTest, RejeitaLinhaForaDoPadraoRegex) {
 
 // Teste R4: Ler log deve ignorar linhas com regex quebrado
 TEST(MonitorLogsTest, LerLogIgnoraLinhasForaDoPadrao) {
-    std::vector<std::string> resultado = ler_log("Logs/pastaLogs1/log_sujo");
+    std::vector<std::string> resultado = ler_log("Logs/pastaLogs1/log_sujo.txt");
     EXPECT_EQ(resultado.size(), 1);
 }
 
@@ -82,7 +82,7 @@ TEST(MonitorLogsTest, AceitaHorasValidas) {
 
 // Teste R5/R6: ler_log deve ignorar data correta no regex mas inválida no calendário
 TEST(MonitorLogsTest, LerLogIgnoraDataInvalidaMesmoComRegexCerto) {
-    std::vector<std::string> resultado = ler_log("Logs/log_sujo.txt");
+    std::vector<std::string> resultado = ler_log("Logs/pastaLogs1/log_sujo.txt");
 
     EXPECT_EQ(resultado.size(), 1);
 }
