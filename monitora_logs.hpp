@@ -147,6 +147,7 @@ bool veio_antes(const std::string& linha1, const std::string& linha2);
 * Assertiva de entrada
 * !caminho_destino.empty() && !nova_linha.empty()
 ******/
-void inserir_linha_ordenada(const std::string& caminho_destino, const std::string& nova_linha);
+void inserir_linha_ordenada(const std::string& caminho_destino,
+    const std::string& nova_linha);
 
 #endif  // MONITORA_LOGS_HPP_

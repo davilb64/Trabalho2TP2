@@ -158,8 +158,6 @@ void criar_destino_se_nao_existir(const std::string& caminho) {
     }
 
     if (!arquivo_existe(caminho)) {
-        // Uso de instância temporária implícita para evitar
-        // warnings de variável não utilizada
         std::ofstream{caminho};
     }
 }
@@ -169,11 +167,58 @@ bool veio_antes(const std::string& linha1, const std::string& linha2) {
         return false;
     }
 
-    return false;
+    static const std::regex padrao(kLogRegexPattern);
+    std::smatch matches1, matches2;
+
+    if (!std::regex_match(linha1, matches1, padrao) ||
+        !std::regex_match(linha2, matches2, padrao)) {
+        return false;
+    }
+
+    int dia1 = std::stoi(matches1[1].str());
+    int mes1 = std::stoi(matches1[2].str());
+    int ano1 = std::stoi(matches1[3].str());
+    int hora1 = std::stoi(matches1[4].str());
+    int min1 = std::stoi(matches1[5].str());
+    int seg1 = std::stoi(matches1[6].str());
+
+    int dia2 = std::stoi(matches2[1].str());
+    int mes2 = std::stoi(matches2[2].str());
+    int ano2 = std::stoi(matches2[3].str());
+    int hora2 = std::stoi(matches2[4].str());
+    int min2 = std::stoi(matches2[5].str());
+    int seg2 = std::stoi(matches2[6].str());
+
+    if (ano1 != ano2) return ano1 < ano2;
+    if (mes1 != mes2) return mes1 < mes2;
+    if (dia1 != dia2) return dia1 < dia2;
+    if (hora1 != hora2) return hora1 < hora2;
+    if (min1 != min2) return min1 < min2;
+
+    return seg1 < seg2;
 }
 
-void inserir_linha_ordenada(const std::string& caminho_destino, const std::string& nova_linha) {
-    if (caminho_destino.empty() || nova_linha.empty()) { // Assertiva de entrada
+void inserir_linha_ordenada(const std::string& caminho_destino,
+    const std::string& nova_linha) {
+    if (caminho_destino.empty() ||
+        nova_linha.empty()) {  // Assertiva de entrada
         return;
+    }
+
+    // carrega o cache
+    std::vector<std::string> cache = ler_linhas_arquivo(caminho_destino);
+
+    if (cache.empty() || veio_antes(nova_linha, cache[0])) {
+        cache.insert(cache.begin(), nova_linha);  // insere no inicio
+    } else {
+        cache.push_back(nova_linha);
+    }
+
+    // salva o cache de volta
+    std::ofstream arquivo(caminho_destino);
+    if (arquivo.is_open()) {
+        for (const std::string& linha : cache) {
+            arquivo << linha << "\n";
+        }
     }
 }

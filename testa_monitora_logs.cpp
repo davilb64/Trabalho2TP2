@@ -1,8 +1,8 @@
 // Copyright 2026 Davi Lopes Brito
 
 #include <gtest/gtest.h>
-#include "./monitora_logs.hpp"
 #include <fstream>
+#include "./monitora_logs.hpp"
 
 // Teste R1: Arquivo logs.txt não existe
 TEST(MonitorLogsTest, RetornaVazioSeIndiceNaoExistir) {
@@ -135,13 +135,17 @@ TEST(MonitorLogsTest, CriaArquivoSeNaoExistir) {
 // Teste R9: Comparação cronológica de registros de log
 TEST(MonitorLogsTest, IdentificaLinhaCronologicamenteMaisAntiga) {
     // Anos diferentes
-    EXPECT_TRUE(veio_antes("31/12/2025 23:59:59 Log antigo", "01/01/2026 00:00:00 Log novo"));
+    EXPECT_TRUE(veio_antes("31/12/2025 23:59:59 Log antigo",
+        "01/01/2026 00:00:00 Log novo"));
     // Mesmo ano, meses diferentes
-    EXPECT_TRUE(veio_antes("15/01/2026 12:00:00 Log antigo", "15/02/2026 12:00:00 Log novo"));
+    EXPECT_TRUE(veio_antes("15/01/2026 12:00:00 Log antigo",
+        "15/02/2026 12:00:00 Log novo"));
     //  Mesmo mês, dias diferentes
-    EXPECT_TRUE(veio_antes("14/01/2026 12:00:00 Log antigo", "15/01/2026 12:00:00 Log novo"));
+    EXPECT_TRUE(veio_antes("14/01/2026 12:00:00 Log antigo",
+        "15/01/2026 12:00:00 Log novo"));
     // Mesma data, horas diferentes
-    EXPECT_TRUE(veio_antes("16/01/2026 08:00:00 Mais cedo", "16/01/2026 14:30:00 Mais tarde"));
+    EXPECT_TRUE(veio_antes("16/01/2026 08:00:00 Mais cedo",
+        "16/01/2026 14:30:00 Mais tarde"));
 }
 
 TEST(MonitorLogsTest, RejeitaSeForMaisNovaOuIgual) {
