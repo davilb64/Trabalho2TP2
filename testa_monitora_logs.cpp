@@ -112,7 +112,7 @@ TEST(MonitorLogsTest, LerLogIgnoraStringGrande) {
     EXPECT_EQ(resultado.size(), 1);
 }
 
-// Teste R8: Verificar se o arquivo de destino existe
+// Teste R8: Verificar se o arquivo de destino existe e criar se não existir
 TEST(MonitorLogsTest, DetectaQueDestinoNaoExiste) {
     bool existe = arquivo_existe("Logs/total_log_inexistente.txt");
     EXPECT_FALSE(existe);
@@ -121,4 +121,12 @@ TEST(MonitorLogsTest, DetectaQueDestinoNaoExiste) {
 TEST(MonitorLogsTest, DetectaQueDestinoExiste) {
     bool existe = arquivo_existe("Logs/logs.txt");
     EXPECT_TRUE(existe);
+}
+
+TEST(MonitorLogsTest, CriaArquivoSeNaoExistir) {
+    std::string caminho_teste = "Logs/total_log_teste_r8.txt";
+    std::remove(caminho_teste.c_str());
+    criar_destino_se_nao_existir(caminho_teste);
+    EXPECT_TRUE(arquivo_existe(caminho_teste));
+    std::remove(caminho_teste.c_str());
 }

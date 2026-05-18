@@ -108,4 +108,17 @@ bool valida_string_info(const std::string& string_info);
 ******/
 bool arquivo_existe(const std::string& caminho);
 
+/****
+* Função: criar_destino_se_nao_existir
+* Descrição
+* Cria arquivo se o mesmo já não existir
+* Parâmetros
+* caminho - string contendo o caminho do arquivo a ser criado caso não exista.
+* Valor retornado
+* void
+* Assertiva de entrada
+* !caminho.empty()
+******/
+void criar_destino_se_nao_existir(const std::string& caminho);
+
 #endif  // MONITORA_LOGS_HPP_

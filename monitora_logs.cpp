@@ -148,5 +148,17 @@ bool arquivo_existe(const std::string& caminho) {
         return false;
     }
 
-    return false;
+    std::ifstream arquivo(caminho);
+
+    return arquivo.is_open();
+}
+
+void criar_destino_se_nao_existir(const std::string& caminho) {
+    if (caminho.empty()) {  // Assertiva de entrada
+        return;
+    }
+
+    if (!arquivo_existe(caminho)) {
+        std::ofstream novo_arquivo(caminho);
+    }
 }
