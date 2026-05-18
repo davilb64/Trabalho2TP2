@@ -149,7 +149,6 @@ bool arquivo_existe(const std::string& caminho) {
     }
 
     std::ifstream arquivo(caminho);
-
     return arquivo.is_open();
 }
 
@@ -159,6 +158,8 @@ void criar_destino_se_nao_existir(const std::string& caminho) {
     }
 
     if (!arquivo_existe(caminho)) {
-        std::ofstream novo_arquivo(caminho);
+        // Uso de instância temporária implícita para evitar
+        // warnings de variável não utilizada
+        std::ofstream{caminho};
     }
 }
