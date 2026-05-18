@@ -48,3 +48,4 @@ TEST(MonitorLogsTest, LerLogIgnoraLinhasForaDoPadrao) {
     std::vector<std::string> resultado = ler_log("Logs/pastaLogs1/log_sujo");
     EXPECT_EQ(resultado.size(), 1);
 }
+

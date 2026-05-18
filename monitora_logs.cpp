@@ -6,16 +6,15 @@
 #include <string>
 #include <vector>
 
-// funcao auxiliar para as demais
+// Funçao auxiliar
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     std::vector<std::string> linhas;
 
-    if (caminho.empty()) {  // assertiva de entrada
+    if (caminho.empty()) {  // Assertiva de entrada
         return linhas;
     }
 
     std::ifstream arquivo(caminho);
-
     if (!arquivo.is_open()) {
         return linhas;
     }
@@ -25,6 +24,7 @@ static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
         if (!linha.empty() && linha.back() == '\r') {
             linha.pop_back();
         }
+
         if (!linha.empty()) {
             linhas.push_back(linha);
         }
@@ -38,8 +38,11 @@ std::vector<std::string> ler_indice_logs(const std::string& nome_arquivo) {
 }
 
 std::vector<std::string> ler_log(const std::string& nome_log) {
-    std::vector<std::string> linhas_cruas = ler_linhas_arquivo(nome_log);
+    const std::vector<std::string> linhas_cruas = ler_linhas_arquivo(nome_log);
     std::vector<std::string> linhas_validas;
+
+    // reserva espaco em memoria
+    linhas_validas.reserve(linhas_cruas.size());
 
     for (const std::string& linha : linhas_cruas) {
         if (validar_formato_linha(linha)) {
@@ -51,7 +54,7 @@ std::vector<std::string> ler_log(const std::string& nome_log) {
 }
 
 bool validar_formato_linha(const std::string& linha) {
-    if (linha.empty()) {  // assertiva de entrada
+    if (linha.empty()) {  // Assertiva de entrada
         return false;
     }
 
