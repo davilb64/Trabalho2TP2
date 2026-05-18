@@ -207,7 +207,12 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
         cache.push_back(nova_linha);
 
     } else {
-        // Falha proposital
+        for (auto i = cache.begin(); i != cache.end(); ++i) {
+            if (veio_antes(nova_linha, *i)) {
+                cache.insert(i, nova_linha);
+                break;
+            }
+        }
     }
 
     std::ofstream arquivo(caminho_destino);
