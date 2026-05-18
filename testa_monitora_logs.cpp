@@ -204,3 +204,39 @@ TEST(MonitorLogsTest, InsereNoFinalDoDestinoSeForMaisNovo) {
 
     std::remove(caminho_destino.c_str());
 }
+
+// Teste R11: Inserção no meio do cache mantendo a ordem cronológica
+TEST(MonitorLogsTest, InsereNoMeioDoDestinoOrdenado) {
+    std::string caminho_destino = "Logs/total_log_teste_r11.txt";
+
+    {
+        std::ofstream arquivo(caminho_destino);
+        arquivo << "01/01/2026 10:00:00 Log Muito Antigo\n";
+        arquivo << "31/12/2026 23:59:59 Log Super Novo\n";
+    }
+
+    std::string linha_intermediaria = "15/06/2026 12:00:00 Log do Meio do Ano";
+
+    inserir_linha_ordenada(caminho_destino, linha_intermediaria);
+
+    std::ifstream arquivo_leitura(caminho_destino);
+    std::vector<std::string> linhas_salvas;
+    std::string linha_atual;
+
+    while (std::getline(arquivo_leitura, linha_atual)) {
+        if (!linha_atual.empty()) {
+            linhas_salvas.push_back(linha_atual);
+        }
+    }
+
+    EXPECT_EQ(linhas_salvas.size(), 3);
+
+    if (linhas_salvas.size() == 3) {
+        EXPECT_EQ(linhas_salvas[0], "01/01/2026 10:00:00 Log Muito Antigo");
+        EXPECT_EQ(linhas_salvas[1], linha_intermediaria);
+        EXPECT_EQ(linhas_salvas[2], "31/12/2026 23:59:59 Log Super Novo");
+    }
+
+    // limpa
+    std::remove(caminho_destino.c_str());
+}
