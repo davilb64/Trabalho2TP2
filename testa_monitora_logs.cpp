@@ -240,3 +240,33 @@ TEST(MonitorLogsTest, InsereNoMeioDoDestinoOrdenado) {
     // limpa
     std::remove(caminho_destino.c_str());
 }
+
+// Teste R12: ignora log duplicado e não insere no cache
+TEST(MonitorLogsTest, IgnoraLogDuplicado) {
+    std::string caminho_destino = "Logs/total_log_teste_r12.txt";
+
+    {
+        std::ofstream arquivo(caminho_destino);
+        arquivo << "10/01/2026 10:00:00 Log A\n";
+        arquivo << "15/01/2026 10:00:00 Log B (Alvo)\n";
+        arquivo << "20/01/2026 10:00:00 Log C\n";
+    }
+
+    std::string linha_duplicada = "15/01/2026 10:00:00 Log B (Alvo)";
+    inserir_linha_ordenada(caminho_destino, linha_duplicada);
+
+    std::ifstream arquivo_leitura(caminho_destino);
+    std::vector<std::string> linhas_salvas;
+    std::string linha_atual;
+
+    while (std::getline(arquivo_leitura, linha_atual)) {
+        if (!linha_atual.empty()) {
+            linhas_salvas.push_back(linha_atual);
+        }
+    }
+
+    EXPECT_EQ(linhas_salvas.size(), 3);
+
+    // limpa
+    std::remove(caminho_destino.c_str());
+}
