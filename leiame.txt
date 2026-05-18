@@ -1,1 +1,3 @@
-Para compilar e rodar os testes, digite: make
+Para compilar e rodar os testes, digite: make test
+Para compilar a main e testar: make run
+Para limpar: make clean

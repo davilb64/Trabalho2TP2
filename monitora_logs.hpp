@@ -150,4 +150,19 @@ bool veio_antes(const std::string& linha1, const std::string& linha2);
 void inserir_linha_ordenada(const std::string& caminho_destino,
     const std::string& nova_linha);
 
+/****
+* Função: processar_todos_os_logs
+* Descrição
+* Função principal. Lê o arquivo de índice, itera sobre
+* cada arquivo de log listado, processa as linhas válidas e as insere
+* de forma ordenada nos respectivos arquivos de destino (prefixo "total_").
+* Parâmetros
+* arquivo_indice - string contendo o caminho do arquivo com a lista de logs.
+* Valor retornado
+* void.
+* Assertiva de entrada
+* !arquivo_indice.empty()
+******/
+void processar_todos_os_logs(const std::string& arquivo_indice);
+
 #endif  // MONITORA_LOGS_HPP_

@@ -1,0 +1,16 @@
+31/12/2025 23:50:00 [Antigo] Esse log e do ano passado, tem que ir pro TOPO do arquivo total
+15/01/2026 12:30:00 Log intermediario que vai ter que empurrar os outros pra baixo
+18/01/2026 09:00:00 Outro log intermediario
+28/02/2026 23:59:59 Ultimo dia de fevereiro valido
+10/01/2026 08:16:00 Conexao de rede estabelecida no porto 8080
+16/01/2026 15:45:00 Erro 404 no painel web
+12/01/2026 09:05:00 Sistema online e operante
+01/01/2026 00:00:01 O VERDADEIRO primeiro log do ano, briga pelo topo
+25/12/2025 12:00:00 Log de natal (Mais antigo de todos!)
+17/01/2026 12:00:00 Ping no banco de dados falhou
+05/01/2026 10:00:00 Primeira semana do ano concluida
+22/01/2026 14:20:00 Carga de dados finalizada
+08/01/2026 18:30:00 Fechamento de relatorio de vendas
+11/01/2026 14:30:00 Atualizacao de pacote de seguranca
+19/01/2026 07:30:00 Falha de login detectada - IP suspeito
+15/01/2026 18:00:00 Fim do expediente operacional

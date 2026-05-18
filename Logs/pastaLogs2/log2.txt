@@ -1,0 +1,14 @@
+1/1/2026 8:5:9 Log com um digito (valido pelo seu regex)
+01/01/2026 08:05:09 Mesma data da de cima, so que com zeros
+31/12/2026 23:59:59 Ultimo segundo de 2026
+31/12/2026 23:59:59 Ultimo segundo de 2026
+01/03/2026 00:00:00 Bem vindo a marco
+02/03/2026 10:10:10 Sistema estavel
+03/03/2026 22:22:22 Numeros bonitos no log
+04/03/2026 04:04:04 Alarme de servidor ocioso
+05/03/2026 15:30:00 Instalacao de novo certificado SSL
+06/03/2026 11:45:00 Alerta de disco cheio
+07/03/2026 09:00:00 Novos HDDs adicionados
+08/03/2026 18:20:00 Rebalanceamento do RAID
+09/03/2026 13:10:00 Queda de energia no datacenter
+09/03/2026 13:15:00 Geradores ativados com sucesso

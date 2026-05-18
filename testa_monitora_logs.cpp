@@ -15,7 +15,7 @@ TEST(MonitorLogsTest, RetornaVazioSeIndiceNaoExistir) {
 TEST(MonitorLogsTest, LeCaminhosDoArquivoComSucesso) {
     std::vector<std::string> resultado = ler_indice_logs("Logs/logs.txt");
     EXPECT_FALSE(resultado.empty());
-    EXPECT_EQ(resultado.size(), 2);  // qtd logs
+    EXPECT_EQ(resultado.size(), 6);  // qtd logs
 }
 
 

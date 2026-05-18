@@ -1,0 +1,19 @@
+Isso aqui é um lixo de texto que o administrador jogou no log sem querer.
+15/01/2026 09:00:00 [Info] Inicio do arquivo Beta
+31/02/2026 10:00:00 [Erro] Essa data nao existe (Fevereiro nao tem 31 dias)
+16/01/2026 10:30:00 Servico reiniciado apos falha
+29/02/2026 11:00:00 [Erro] 2026 nao e ano bissexto, deve ser ignorado
+17/01/2026 14:00:00 Ping de seguranca
+Outra linha solta sem formato de log!
+18/01/2026 25:00:00 [Erro] Essa hora e impossivel
+19/01/2026 10:65:00 [Erro] Minuto impossivel
+20/01/2026 12:00:00 Servidor respondendo normalmente
+20/01/2026 12:00:00 Servidor respondendo normalmente
+21/01/2026 08:00:00 Essa linha tem mais de 100 caracteres Entao ela deve ser sumariamente ignorada pelo seu regex ou validacao de tamanho para respeitar a R4 da tabela
+22/01/2026 16:30:00 Conexao SSH aceita
+10/01/2026 08:15:00 Iniciando servidor Alpha
+23/01/2026 11:15:00 Update de dependencias
+24/01/2026 10:00:00 Teste de redundancia de disco
+24/01/2026 10:00:00 Teste de redundancia de disco
+25/01/2026 23:59:59 Fim do mes simulado
+26/01/2026 00:00:00 Meia noite em ponto

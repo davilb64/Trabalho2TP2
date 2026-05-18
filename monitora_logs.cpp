@@ -211,10 +211,19 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
     if (caminho_destino.empty() ||
         nova_linha.empty()) {  // Assertiva de entrada
         return;
-    }
+        }
 
     std::vector<std::string> cache = ler_linhas_arquivo(caminho_destino);
 
+    // R12
+    for (const std::string& linha_existente : cache) {
+        if (!veio_antes(nova_linha, linha_existente) &&
+            !veio_antes(linha_existente, nova_linha)) {
+            return;  // descarta log duplicado
+            }
+    }
+
+    // log inedito
     if (cache.empty() || veio_antes(nova_linha, cache.front())) {
         cache.insert(cache.begin(), nova_linha);
 
@@ -231,4 +240,39 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
     }
 
     escrever_linhas_arquivo(caminho_destino, cache);
+}
+
+void processar_todos_os_logs(const std::string& arquivo_indice) {
+    if (arquivo_indice.empty()) {  // Assertiva de entrada
+        return;
+    }
+
+    size_t pos_slash_indice = arquivo_indice.find_last_of("/\\");
+    std::string diretorio_base = "";
+    if (pos_slash_indice != std::string::npos) {
+        diretorio_base = arquivo_indice.substr(0, pos_slash_indice + 1);
+    }
+
+    std::vector<std::string> caminhos = ler_indice_logs(arquivo_indice);
+
+    for (const std::string& caminho_log : caminhos) {
+        if (!arquivo_existe(caminho_log)) {
+            continue;  // Se o log não existe, pula para o próximo
+        }
+
+        size_t pos_slash = caminho_log.find_last_of("/\\");
+        std::string nome_arquivo = caminho_log;
+
+        if (pos_slash != std::string::npos) {
+            nome_arquivo = caminho_log.substr(pos_slash + 1);
+        }
+
+        std::string caminho_destino = diretorio_base + "total_" + nome_arquivo;
+
+        std::vector<std::string> linhas_validas = ler_log(caminho_log);
+
+        for (const std::string& linha : linhas_validas) {
+            inserir_linha_ordenada(caminho_destino, linha);
+        }
+    }
 }

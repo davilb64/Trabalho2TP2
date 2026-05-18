@@ -1,2 +1,24 @@
-16/1/2026 13:27:46 Este eh um exemplo de log
-20/1/2026 17:45:38 Este eh um exemplo de log
+10/01/2026 08:15:00 Iniciando servidor Alpha
+10/01/2026 08:15:05 Carregando modulos de memoria
+10/01/2026 08:16:00 Conexao de rede estabelecida no porto 8080
+10/01/2026 08:20:00 [Aviso] Uso de CPU em 75%
+10/01/2026 08:25:30 [Info] Limpeza de cache executada
+11/01/2026 10:00:00 Backup diario concluido
+11/01/2026 10:00:00 Backup diario concluido
+11/01/2026 14:30:00 Atualizacao de pacote de seguranca
+12/01/2026 09:00:00 Reinicio programado
+12/01/2026 09:05:00 Sistema online e operante
+13/01/2026 11:11:11 Sincronizacao de relogio NTP
+14/01/2026 16:45:00 Novo usuario registrado no sistema
+15/01/2026 18:00:00 Fim do expediente operacional
+16/01/2026 02:00:00 Rotina de manutencao iniciada
+16/01/2026 02:30:00 Rotina de manutencao finalizada
+17/01/2026 12:00:00 Ping no banco de dados falhou
+17/01/2026 12:00:05 Ping no banco de dados restaurado
+18/01/2026 00:00:01 Virada de dia processada
+19/01/2026 07:30:00 Falha de login detectada - IP suspeito
+20/01/2026 10:00:00 Relatorio semanal gerado com sucesso
+20/01/2026 15:45:00 [Erro] Timeout na API externa
+21/01/2026 09:10:00 Servico de email reiniciado
+22/01/2026 14:20:00 Carga de dados finalizada
+23/01/2026 17:00:00 Desligamento do servidor Alpha
