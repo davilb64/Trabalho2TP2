@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-// Funçao auxiliar
+// Funçao auxiliar para as demais
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     std::vector<std::string> linhas;
 
@@ -41,7 +41,6 @@ std::vector<std::string> ler_log(const std::string& nome_log) {
     const std::vector<std::string> linhas_cruas = ler_linhas_arquivo(nome_log);
     std::vector<std::string> linhas_validas;
 
-    // reserva espaco em memoria
     linhas_validas.reserve(linhas_cruas.size());
 
     for (const std::string& linha : linhas_cruas) {
@@ -65,22 +64,26 @@ bool validar_formato_linha(const std::string& linha) {
 }
 
 bool validar_data(int dia, int mes, int ano) {
-    if (ano <= 0) {  // assertiva de entrada
+    if (ano <= 0) {  // Assertiva de entrada
         return false;
     }
 
-    if (dia <= 0 || dia > 31 || mes <= 0 || mes > 12) {
+    if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {
         return false;
     }
 
-    if ((mes == 4 || mes == 6 || mes == 8 || mes == 11)
-        && dia == 31) {
-        return false;
+    // Vetor com os dias máximos de cada mês
+    static const int dias_por_mes[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    int limite_dias = dias_por_mes[mes];
+
+    // bissexto
+    if (mes == 2) {
+        bool bissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+        if (bissexto) {
+            limite_dias = 29;
+        }
     }
 
-    if ((mes == 2) && dia > 29) {
-        return false;
-    }
-
-    return true;
+    return dia <= limite_dias;
 }
