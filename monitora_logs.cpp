@@ -69,5 +69,18 @@ bool validar_data(int dia, int mes, int ano) {
         return false;
     }
 
+    if (dia <= 0 || dia > 31 || mes <= 0 || mes > 12) {
+        return false;
+    }
+
+    if ((mes == 4 || mes == 6 || mes == 8 || mes == 11)
+        && dia == 31) {
+        return false;
+    }
+
+    if ((mes == 2) && dia > 29) {
+        return false;
+    }
+
     return true;
 }
