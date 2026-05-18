@@ -95,3 +95,5 @@ bool validar_hora(int hora, int minuto, int segundo) {
 
     return (hora <= 23 && minuto <= 59 && segundo <= 59);
 }
+
+

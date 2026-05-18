@@ -79,3 +79,10 @@ TEST(MonitorLogsTest, AceitaHorasValidas) {
     EXPECT_TRUE(validar_hora(1,1,1));
     EXPECT_TRUE(validar_hora(12,12,12));
 }
+
+// Teste R5/R6: ler_log deve ignorar data correta no regex mas inválida no calendário
+TEST(MonitorLogsTest, LerLogIgnoraDataInvalidaMesmoComRegexCerto) {
+    std::vector<std::string> resultado = ler_log("Logs/log_sujo.txt");
+
+    EXPECT_EQ(resultado.size(), 1);
+}
