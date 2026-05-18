@@ -6,7 +6,10 @@
 #include <string>
 #include <vector>
 
-// Funçao auxiliar para as demais
+static const char LogRegexPattern[] =
+    R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)";
+
+// Função auxiliar para as demais
 static std::vector<std::string> ler_linhas_arquivo(const std::string& caminho) {
     std::vector<std::string> linhas;
 
@@ -39,9 +42,7 @@ static bool linha_valida_completa(const std::string& linha) {
         return false;
     }
 
-    static const std::regex padrao(
-        R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)");
-
+    static const std::regex padrao(LogRegexPattern);
     std::smatch matches;
 
     if (!std::regex_match(linha, matches, padrao)) {
@@ -86,16 +87,12 @@ std::vector<std::string> ler_log(const std::string& nome_log) {
     return linhas_validas;
 }
 
-
-
 bool validar_formato_linha(const std::string& linha) {
     if (linha.empty()) {  // Assertiva de entrada
         return false;
     }
 
-    static const std::regex padrao(
-        R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)");
-
+    static const std::regex padrao(LogRegexPattern);
     return std::regex_match(linha, padrao);
 }
 
@@ -109,8 +106,8 @@ bool validar_data(int dia, int mes, int ano) {
     }
 
     // Vetor com os dias máximos de cada mês
-    static const int dias_por_mes[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-
+    static const int dias_por_mes[] =
+        {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     int limite_dias = dias_por_mes[mes];
 
     // bissexto
@@ -125,11 +122,9 @@ bool validar_data(int dia, int mes, int ano) {
 }
 
 bool validar_hora(int hora, int minuto, int segundo) {
-    if (segundo < 0 || minuto < 0 || hora < 0) { // Assertiva de entrada
+    if (segundo < 0 || minuto < 0 || hora < 0) {  // Assertiva de entrada
         return false;
     }
 
     return (hora <= 23 && minuto <= 59 && segundo <= 59);
 }
-
-
