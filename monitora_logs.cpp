@@ -63,3 +63,11 @@ bool validar_formato_linha(const std::string& linha) {
 
     return std::regex_match(linha, padrao);
 }
+
+bool validar_data(int dia, int mes, int ano) {
+    if (ano <= 0) {  // assertiva de entrada
+        return false;
+    }
+
+    return true;
+}

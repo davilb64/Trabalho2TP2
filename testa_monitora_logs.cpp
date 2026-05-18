@@ -49,3 +49,19 @@ TEST(MonitorLogsTest, LerLogIgnoraLinhasForaDoPadrao) {
     EXPECT_EQ(resultado.size(), 1);
 }
 
+// Teste R5: Valida datas
+TEST(MonitorLogsTest, RejeitaDatasLogicamenteInvalidas) {
+    EXPECT_FALSE(validar_data(32, 1, 2026));
+
+    EXPECT_FALSE(validar_data(31, 4, 2026));
+
+    EXPECT_FALSE(validar_data(30, 2, 2026));
+
+    EXPECT_FALSE(validar_data(15, 13, 2026));
+}
+
+TEST(MonitorLogsTest, AceitaDatasLogicamenteValidas) {
+    EXPECT_TRUE(validar_data(31, 1, 2026));
+    EXPECT_TRUE(validar_data(30, 4, 2026));
+    EXPECT_TRUE(validar_data(28, 2, 2026));
+}

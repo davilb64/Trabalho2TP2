@@ -51,5 +51,21 @@ std::vector<std::string> ler_log(const std::string& nome_log);
 ******/
 bool validar_formato_linha(const std::string& linha);
 
+/****
+* Função: validar_data
+* Descrição
+* Verifica se uma combinação de dia, mês e ano forma uma data válida no calendário.
+* Leva em consideração os limites de dias de cada mês (ex: meses de 30 ou 31 dias).
+* Parâmetros
+* dia - número inteiro representando o dia.
+* mes - número inteiro representando o mês.
+* ano - número inteiro representando o ano.
+* Valor retornado
+* Retorna true se a data for logicamente válida, e false caso contrário.
+* Assertiva de entrada
+* ano > 0
+******/
+bool validar_data(int dia, int mes, int ano);
+
 
 #endif  // MONITORA_LOGS_HPP_
