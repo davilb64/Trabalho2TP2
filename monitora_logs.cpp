@@ -200,10 +200,14 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
 
     std::vector<std::string> cache = ler_linhas_arquivo(caminho_destino);
 
-    if (cache.empty() || veio_antes(nova_linha, cache[0])) {
+    if (cache.empty() || veio_antes(nova_linha, cache.front())) {
         cache.insert(cache.begin(), nova_linha);
-    } else {
+
+    } else if (veio_antes(cache.back(), nova_linha)) {
         cache.push_back(nova_linha);
+
+    } else {
+        // Falha proposital
     }
 
     std::ofstream arquivo(caminho_destino);
@@ -213,3 +217,4 @@ void inserir_linha_ordenada(const std::string& caminho_destino,
         }
     }
 }
+

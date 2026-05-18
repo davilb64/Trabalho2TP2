@@ -132,18 +132,14 @@ TEST(MonitorLogsTest, CriaArquivoSeNaoExistir) {
     std::remove(caminho_teste.c_str());
 }
 
-// Teste R9: Comparação cronológica de registros de log
+// Teste R9: Comparação cronológica de registros de log (veio antes)
 TEST(MonitorLogsTest, IdentificaLinhaCronologicamenteMaisAntiga) {
-    // Anos diferentes
     EXPECT_TRUE(veio_antes("31/12/2025 23:59:59 Log antigo",
         "01/01/2026 00:00:00 Log novo"));
-    // Mesmo ano, meses diferentes
     EXPECT_TRUE(veio_antes("15/01/2026 12:00:00 Log antigo",
         "15/02/2026 12:00:00 Log novo"));
-    //  Mesmo mês, dias diferentes
     EXPECT_TRUE(veio_antes("14/01/2026 12:00:00 Log antigo",
         "15/01/2026 12:00:00 Log novo"));
-    // Mesma data, horas diferentes
     EXPECT_TRUE(veio_antes("16/01/2026 08:00:00 Mais cedo",
         "16/01/2026 14:30:00 Mais tarde"));
 }
@@ -176,6 +172,35 @@ TEST(MonitorLogsTest, InsereNoInicioDoDestinoSeForMaisAntigo) {
     std::getline(arquivo_leitura, primeira_linha);
 
     EXPECT_EQ(primeira_linha, linha_ultra_antiga);
+
+    std::remove(caminho_destino.c_str());
+}
+
+// Teste R10: Comparação cronológica de registros de log (veio depois)
+TEST(MonitorLogsTest, InsereNoFinalDoDestinoSeForMaisNovo) {
+    std::string caminho_destino = "Logs/total_log_teste_r10.txt";
+    {
+        std::ofstream arquivo(caminho_destino);
+        arquivo << "15/01/2026 10:00:00 Log Antigo\n";
+        arquivo << "16/01/2026 11:00:00 Log do Meio\n";
+    }
+
+    std::string linha_nova = "17/01/2026 15:00:00 Log Recente";
+    inserir_linha_ordenada(caminho_destino, linha_nova);
+    std::ifstream arquivo_leitura(caminho_destino);
+    std::string linha_atual;
+    std::string ultima_linha;
+
+    int total_linhas = 0;
+    while (std::getline(arquivo_leitura, linha_atual)) {
+        if (!linha_atual.empty()) {
+            ultima_linha = linha_atual;
+            total_linhas++;
+        }
+    }
+
+    EXPECT_EQ(total_linhas, 3);
+    EXPECT_EQ(ultima_linha, linha_nova);
 
     std::remove(caminho_destino.c_str());
 }
