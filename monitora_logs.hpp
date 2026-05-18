@@ -93,6 +93,6 @@ bool validar_hora(int hora, int minuto, int segundo);
 * Assertiva de entrada
 * string não pode ser vazia
 ******/
-bool valida_string_info(const std::string& stringInfo);
+bool valida_string_info(const std::string& string_info);
 
 #endif  // MONITORA_LOGS_HPP_

@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-static const char LogRegexPattern[] =
+static const char kLogRegexPattern[] =
     R"(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)";
 
 // Função auxiliar para as demais
@@ -42,7 +42,7 @@ static bool linha_valida_completa(const std::string& linha) {
         return false;
     }
 
-    static const std::regex padrao(LogRegexPattern);
+    static const std::regex padrao(kLogRegexPattern);
     std::smatch matches;
 
     if (!std::regex_match(linha, matches, padrao)) {
@@ -57,11 +57,17 @@ static bool linha_valida_completa(const std::string& linha) {
     int minuto = std::stoi(matches[5].str());
     int segundo = std::stoi(matches[6].str());
 
+    std::string string_info = matches[7].str();
+
     if (!validar_data(dia, mes, ano)) {
         return false;
     }
 
     if (!validar_hora(hora, minuto, segundo)) {
+        return false;
+    }
+
+    if (!valida_string_info(string_info)) {
         return false;
     }
 
@@ -92,7 +98,7 @@ bool validar_formato_linha(const std::string& linha) {
         return false;
     }
 
-    static const std::regex padrao(LogRegexPattern);
+    static const std::regex padrao(kLogRegexPattern);
     return std::regex_match(linha, padrao);
 }
 
@@ -129,10 +135,10 @@ bool validar_hora(int hora, int minuto, int segundo) {
     return (hora <= 23 && minuto <= 59 && segundo <= 59);
 }
 
-bool valida_string_info(const std::string& stringInfo) {
-    if (stringInfo.empty()) {  // Assertiva de entrada
+bool valida_string_info(const std::string& string_info) {
+    if (string_info.empty()) {  // Assertiva de entrada
         return false;
     }
 
-    return stringInfo.length() < 100;
+    return string_info.length() <= 100;
 }

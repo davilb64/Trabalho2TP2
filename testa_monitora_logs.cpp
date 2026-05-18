@@ -104,3 +104,10 @@ TEST(MonitorLogsTest, AceitaStringValida) {
     EXPECT_TRUE(valida_string_info("Log bom"));
     EXPECT_TRUE(valida_string_info("Log Ruim"));
 }
+
+TEST(MonitorLogsTest, LerLogIgnoraStringGrande) {
+    std::vector<std::string> resultado =
+        ler_log("Logs/pastaLogs1/log_sujo.txt");
+
+    EXPECT_EQ(resultado.size(), 1);
+}
