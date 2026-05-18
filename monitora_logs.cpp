@@ -130,5 +130,9 @@ bool validar_hora(int hora, int minuto, int segundo) {
 }
 
 bool valida_string_info(const std::string& stringInfo) {
-    return {};
+    if (stringInfo.empty()) {  // Assertiva de entrada
+        return false;
+    }
+
+    return stringInfo.length() < 100;
 }
