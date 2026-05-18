@@ -89,3 +89,18 @@ TEST(MonitorLogsTest, LerLogIgnoraDataInvalidaMesmoComRegexCerto) {
 
     EXPECT_EQ(resultado.size(), 1);
 }
+
+// Teste R7: string deve ser menor que 100 caracteres
+TEST(MonitorLogsTest, RejeitaStringInvalida) {
+    EXPECT_FALSE(valida_string_info
+        ("TESTEtesteTESTEtesteTESTEtesteTESTEtesteTESTEtesteTESTEtesteT"
+         "ESTEtesteTESTEtesteTESTEtesteTESTEtesteTESTEteste"));
+    EXPECT_FALSE(valida_string_info
+        ("crashCRASHcrashCRASHcrashCRASHcrashCRASHcrashCRASHcrashCRA"
+         "SHcrashCRASHcrashCRASHcrashCRASHcrashCRASHcrashCRASH"));
+}
+
+TEST(MonitorLogsTest, AceitaStringValida) {
+    EXPECT_TRUE(valida_string_info("Log bom"));
+    EXPECT_TRUE(valida_string_info("Log Ruim"));
+}

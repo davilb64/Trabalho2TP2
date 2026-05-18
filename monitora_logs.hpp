@@ -82,5 +82,17 @@ bool validar_data(int dia, int mes, int ano);
 ******/
 bool validar_hora(int hora, int minuto, int segundo);
 
+/****
+* Função: valida_string_info
+* Descrição
+* Verifica se a ‘string’ tem de ser menor que 100 caracteres.
+* Parâmetros
+* stringInfo - string analisada
+* Valor retornado
+* Retorna true se a string for menor que 100, false caso contrário.
+* Assertiva de entrada
+* string não pode ser vazia
+******/
+bool valida_string_info(const std::string& stringInfo);
 
 #endif  // MONITORA_LOGS_HPP_
