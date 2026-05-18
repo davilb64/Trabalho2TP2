@@ -2,6 +2,7 @@
 
 #include <gtest/gtest.h>
 #include "./monitora_logs.hpp"
+#include <fstream>
 
 // Teste R1: Arquivo logs.txt não existe
 TEST(MonitorLogsTest, RetornaVazioSeIndiceNaoExistir) {
@@ -129,4 +130,48 @@ TEST(MonitorLogsTest, CriaArquivoSeNaoExistir) {
     criar_destino_se_nao_existir(caminho_teste);
     EXPECT_TRUE(arquivo_existe(caminho_teste));
     std::remove(caminho_teste.c_str());
+}
+
+// Teste R9: Comparação cronológica de registros de log
+TEST(MonitorLogsTest, IdentificaLinhaCronologicamenteMaisAntiga) {
+    // Anos diferentes
+    EXPECT_TRUE(veio_antes("31/12/2025 23:59:59 Log antigo", "01/01/2026 00:00:00 Log novo"));
+    // Mesmo ano, meses diferentes
+    EXPECT_TRUE(veio_antes("15/01/2026 12:00:00 Log antigo", "15/02/2026 12:00:00 Log novo"));
+    //  Mesmo mês, dias diferentes
+    EXPECT_TRUE(veio_antes("14/01/2026 12:00:00 Log antigo", "15/01/2026 12:00:00 Log novo"));
+    // Mesma data, horas diferentes
+    EXPECT_TRUE(veio_antes("16/01/2026 08:00:00 Mais cedo", "16/01/2026 14:30:00 Mais tarde"));
+}
+
+TEST(MonitorLogsTest, RejeitaSeForMaisNovaOuIgual) {
+    std::string antiga = "16/01/2026 10:00:00 Registro A";
+    std::string nova = "16/01/2026 11:00:00 Registro B";
+
+    EXPECT_FALSE(veio_antes(nova, antiga));
+    EXPECT_FALSE(veio_antes(antiga, antiga));
+}
+
+// Se a data nova for menor que a menor do destino,
+// o registro entra no topo (início do cache/vetor) e atualiza o arquivo.
+TEST(MonitorLogsTest, InsereNoInicioDoDestinoSeForMaisAntigo) {
+    std::string caminho_destino = "Logs/total_log_teste_r9.txt";
+
+    {
+        std::ofstream arquivo(caminho_destino);
+        arquivo << "15/01/2026 10:00:00 Log do Meio\n";
+        arquivo << "16/01/2026 11:00:00 Log Recente\n";
+    }
+
+    std::string linha_ultra_antiga = "31/12/2025 23:59:59 Log Antigo do Topo";
+
+    inserir_linha_ordenada(caminho_destino, linha_ultra_antiga);
+
+    std::ifstream arquivo_leitura(caminho_destino);
+    std::string primeira_linha;
+    std::getline(arquivo_leitura, primeira_linha);
+
+    EXPECT_EQ(primeira_linha, linha_ultra_antiga);
+
+    std::remove(caminho_destino.c_str());
 }

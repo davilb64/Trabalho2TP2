@@ -121,4 +121,32 @@ bool arquivo_existe(const std::string& caminho);
 ******/
 void criar_destino_se_nao_existir(const std::string& caminho);
 
+/****
+* Função: veio_antes
+* Descrição
+* Compara duas linhas de log válidas e determina se a primeira cronologicamente
+* aconteceu antes da segunda.
+* Parâmetros
+* linha1 - primeira linha de log a ser comparada.
+* linha2 - segunda linha de log a ser comparada.
+* Valor retornado
+* Retorna true se a linha1 for mais antiga que a linha2, e false caso contrário.
+* Assertiva de entrada
+* !linha1.empty() && !linha2.empty()
+******/
+bool veio_antes(const std::string& linha1, const std::string& linha2);
+
+/****
+* Função: inserir_linha_ordenada
+* Descrição
+* Gerencia a inserção de uma nova linha de log no arquivo de destino de forma ordenada.
+* Lê os dados existentes para a memória (cache), avalia a cronologia e escreve de volta.
+* Parâmetros
+* caminho_destino - caminho do arquivo total_logX.txt
+* nova_linha - a linha de log validada que será inserida
+* Assertiva de entrada
+* !caminho_destino.empty() && !nova_linha.empty()
+******/
+void inserir_linha_ordenada(const std::string& caminho_destino, const std::string& nova_linha);
+
 #endif  // MONITORA_LOGS_HPP_

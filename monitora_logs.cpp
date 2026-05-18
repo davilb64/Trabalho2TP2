@@ -163,3 +163,17 @@ void criar_destino_se_nao_existir(const std::string& caminho) {
         std::ofstream{caminho};
     }
 }
+
+bool veio_antes(const std::string& linha1, const std::string& linha2) {
+    if (linha1.empty() || linha2.empty()) {  // Assertiva de entrada
+        return false;
+    }
+
+    return false;
+}
+
+void inserir_linha_ordenada(const std::string& caminho_destino, const std::string& nova_linha) {
+    if (caminho_destino.empty() || nova_linha.empty()) { // Assertiva de entrada
+        return;
+    }
+}
