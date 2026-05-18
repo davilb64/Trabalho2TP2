@@ -270,3 +270,28 @@ TEST(MonitorLogsTest, IgnoraLogDuplicado) {
     // limpa
     std::remove(caminho_destino.c_str());
 }
+
+// Teste de cobertura Final: processar_todos_os_logs
+TEST(MonitorLogsTest, ProcessaTodosOsLogsEVerificaMerge) {
+    processar_todos_os_logs("");
+
+    std::string caminho_indice = "Logs/indice_teste_gcov.txt";
+    std::string caminho_alvo = "Logs/log_alvo_gcov.txt";
+    std::string caminho_total = "Logs/total_log_alvo_gcov.txt";
+
+    std::ofstream index(caminho_indice);
+    index << caminho_alvo << "\n";
+    index.close();
+
+    std::ofstream alvo(caminho_alvo);
+    alvo << "15/05/2026 12:00:00 Log para bater os 80 porcento no gcov\n";
+    alvo.close();
+
+    processar_todos_os_logs(caminho_indice);
+
+    EXPECT_TRUE(arquivo_existe(caminho_total));
+
+    std::remove(caminho_indice.c_str());
+    std::remove(caminho_alvo.c_str());
+    std::remove(caminho_total.c_str());
+}

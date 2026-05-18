@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Monitoramento de Logs: Código-Fonte de monitora_logs.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Monitoramento de Logs<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Merge e ordenacao cronologica de arquivos de log</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Localizar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">monitora_logs.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="monitora__logs_8hpp.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2026 Davi Lopes Brito</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#ifndef MONITORA_LOGS_HPP_</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#define MONITORA_LOGS_HPP_</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>std::vector&lt;std::string&gt; <a class="code hl_function" href="monitora__logs_8hpp.html#af5f06ac7dae979e1b695ba43e04abac3">ler_indice_logs</a>(<span class="keyword">const</span> std::string&amp; nome_arquivo);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>std::vector&lt;std::string&gt; <a class="code hl_function" href="monitora__logs_8hpp.html#aff900aa529cd54ac03d6ace5989e19bf">ler_log</a>(<span class="keyword">const</span> std::string&amp; nome_log);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#ac27ca098570cde7420ecbd578a03bd1d">validar_formato_linha</a>(<span class="keyword">const</span> std::string&amp; linha);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#a462a04cc8c04ee9cc953e4e478a00ab5">validar_data</a>(<span class="keywordtype">int</span> dia, <span class="keywordtype">int</span> mes, <span class="keywordtype">int</span> ano);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#adf2ead47bdc01d2f5e1f880aa6d18549">validar_hora</a>(<span class="keywordtype">int</span> hora, <span class="keywordtype">int</span> minuto, <span class="keywordtype">int</span> segundo);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#a6692e343e07c8fafed94a3729bb866bf">valida_string_info</a>(<span class="keyword">const</span> std::string&amp; string_info);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#ad57413553145967ac8cad6ebfb170a59">arquivo_existe</a>(<span class="keyword">const</span> std::string&amp; caminho);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keywordtype">void</span> <a class="code hl_function" href="monitora__logs_8hpp.html#aaee3fe23536e540d5c01a48d87919443">criar_destino_se_nao_existir</a>(<span class="keyword">const</span> std::string&amp; caminho);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keywordtype">bool</span> <a class="code hl_function" href="monitora__logs_8hpp.html#a83e52f2b7f6befc43f39a6dcaba3bdf2">veio_antes</a>(<span class="keyword">const</span> std::string&amp; linha1, <span class="keyword">const</span> std::string&amp; linha2);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keywordtype">void</span> <a class="code hl_function" href="monitora__logs_8hpp.html#a2fc7fd3ab95660454abfaecc6a3ae4a2">inserir_linha_ordenada</a>(<span class="keyword">const</span> std::string&amp; caminho_destino,</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keyword">const</span> std::string&amp; nova_linha);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="keywordtype">void</span> <a class="code hl_function" href="monitora__logs_8hpp.html#a3ec14554fad6cb2490edf1d194bb79fe">processar_todos_os_logs</a>(<span class="keyword">const</span> std::string&amp; arquivo_indice);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="preprocessor">#endif  </span><span class="comment">// MONITORA_LOGS_HPP_</span></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_a2fc7fd3ab95660454abfaecc6a3ae4a2"><div class="ttname"><a href="monitora__logs_8hpp.html#a2fc7fd3ab95660454abfaecc6a3ae4a2">inserir_linha_ordenada</a></div><div class="ttdeci">void inserir_linha_ordenada(const std::string &amp;caminho_destino, const std::string &amp;nova_linha)</div><div class="ttdoc">Função: inserir_linha_ordenada.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:209</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_a3ec14554fad6cb2490edf1d194bb79fe"><div class="ttname"><a href="monitora__logs_8hpp.html#a3ec14554fad6cb2490edf1d194bb79fe">processar_todos_os_logs</a></div><div class="ttdeci">void processar_todos_os_logs(const std::string &amp;arquivo_indice)</div><div class="ttdoc">Função: processar_todos_os_logs.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:245</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_a462a04cc8c04ee9cc953e4e478a00ab5"><div class="ttname"><a href="monitora__logs_8hpp.html#a462a04cc8c04ee9cc953e4e478a00ab5">validar_data</a></div><div class="ttdeci">bool validar_data(int dia, int mes, int ano)</div><div class="ttdoc">Função: validar_data.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:129</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_a6692e343e07c8fafed94a3729bb866bf"><div class="ttname"><a href="monitora__logs_8hpp.html#a6692e343e07c8fafed94a3729bb866bf">valida_string_info</a></div><div class="ttdeci">bool valida_string_info(const std::string &amp;string_info)</div><div class="ttdoc">Função: valida_string_info.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:160</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_a83e52f2b7f6befc43f39a6dcaba3bdf2"><div class="ttname"><a href="monitora__logs_8hpp.html#a83e52f2b7f6befc43f39a6dcaba3bdf2">veio_antes</a></div><div class="ttdeci">bool veio_antes(const std::string &amp;linha1, const std::string &amp;linha2)</div><div class="ttdoc">Função: veio_antes.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:187</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_aaee3fe23536e540d5c01a48d87919443"><div class="ttname"><a href="monitora__logs_8hpp.html#aaee3fe23536e540d5c01a48d87919443">criar_destino_se_nao_existir</a></div><div class="ttdeci">void criar_destino_se_nao_existir(const std::string &amp;caminho)</div><div class="ttdoc">Função: criar_destino_se_nao_existir.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:177</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_ac27ca098570cde7420ecbd578a03bd1d"><div class="ttname"><a href="monitora__logs_8hpp.html#ac27ca098570cde7420ecbd578a03bd1d">validar_formato_linha</a></div><div class="ttdeci">bool validar_formato_linha(const std::string &amp;linha)</div><div class="ttdoc">Função: validar_formato_linha.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:120</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_ad57413553145967ac8cad6ebfb170a59"><div class="ttname"><a href="monitora__logs_8hpp.html#ad57413553145967ac8cad6ebfb170a59">arquivo_existe</a></div><div class="ttdeci">bool arquivo_existe(const std::string &amp;caminho)</div><div class="ttdoc">Função: arquivo_existe.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:168</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_adf2ead47bdc01d2f5e1f880aa6d18549"><div class="ttname"><a href="monitora__logs_8hpp.html#adf2ead47bdc01d2f5e1f880aa6d18549">validar_hora</a></div><div class="ttdeci">bool validar_hora(int hora, int minuto, int segundo)</div><div class="ttdoc">Função: validar_hora.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:152</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_af5f06ac7dae979e1b695ba43e04abac3"><div class="ttname"><a href="monitora__logs_8hpp.html#af5f06ac7dae979e1b695ba43e04abac3">ler_indice_logs</a></div><div class="ttdeci">std::vector&lt; std::string &gt; ler_indice_logs(const std::string &amp;nome_arquivo)</div><div class="ttdoc">Função: ler_indice_logs.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:101</div></div>
+<div class="ttc" id="amonitora__logs_8hpp_html_aff900aa529cd54ac03d6ace5989e19bf"><div class="ttname"><a href="monitora__logs_8hpp.html#aff900aa529cd54ac03d6ace5989e19bf">ler_log</a></div><div class="ttdeci">std::vector&lt; std::string &gt; ler_log(const std::string &amp;nome_log)</div><div class="ttdoc">Função: ler_log.</div><div class="ttdef"><b>Definição</b> monitora_logs.cpp:105</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

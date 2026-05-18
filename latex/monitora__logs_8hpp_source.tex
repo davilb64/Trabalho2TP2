@@ -1,0 +1,37 @@
+\doxysection{monitora\+\_\+logs.\+hpp}
+\hypertarget{monitora__logs_8hpp_source}{}\label{monitora__logs_8hpp_source}\mbox{\hyperlink{monitora__logs_8hpp}{Ir para a documentação deste ficheiro.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2026\ Davi\ Lopes\ Brito}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ MONITORA\_LOGS\_HPP\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ MONITORA\_LOGS\_HPP\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00021\ std::vector<std::string>\ \mbox{\hyperlink{monitora__logs_8hpp_af5f06ac7dae979e1b695ba43e04abac3}{ler\_indice\_logs}}(\textcolor{keyword}{const}\ std::string\&\ nome\_arquivo);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00034\ std::vector<std::string>\ \mbox{\hyperlink{monitora__logs_8hpp_aff900aa529cd54ac03d6ace5989e19bf}{ler\_log}}(\textcolor{keyword}{const}\ std::string\&\ nome\_log);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_ac27ca098570cde7420ecbd578a03bd1d}{validar\_formato\_linha}}(\textcolor{keyword}{const}\ std::string\&\ linha);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_a462a04cc8c04ee9cc953e4e478a00ab5}{validar\_data}}(\textcolor{keywordtype}{int}\ dia,\ \textcolor{keywordtype}{int}\ mes,\ \textcolor{keywordtype}{int}\ ano);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_adf2ead47bdc01d2f5e1f880aa6d18549}{validar\_hora}}(\textcolor{keywordtype}{int}\ hora,\ \textcolor{keywordtype}{int}\ minuto,\ \textcolor{keywordtype}{int}\ segundo);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00088\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_a6692e343e07c8fafed94a3729bb866bf}{valida\_string\_info}}(\textcolor{keyword}{const}\ std::string\&\ string\_info);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00100\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_ad57413553145967ac8cad6ebfb170a59}{arquivo\_existe}}(\textcolor{keyword}{const}\ std::string\&\ caminho);}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00111\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{monitora__logs_8hpp_aaee3fe23536e540d5c01a48d87919443}{criar\_destino\_se\_nao\_existir}}(\textcolor{keyword}{const}\ std::string\&\ caminho);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{monitora__logs_8hpp_a83e52f2b7f6befc43f39a6dcaba3bdf2}{veio\_antes}}(\textcolor{keyword}{const}\ std::string\&\ linha1,\ \textcolor{keyword}{const}\ std::string\&\ linha2);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00138\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{monitora__logs_8hpp_a2fc7fd3ab95660454abfaecc6a3ae4a2}{inserir\_linha\_ordenada}}(\textcolor{keyword}{const}\ std::string\&\ caminho\_destino,}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ nova\_linha);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00152\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{monitora__logs_8hpp_a3ec14554fad6cb2490edf1d194bb79fe}{processar\_todos\_os\_logs}}(\textcolor{keyword}{const}\ std::string\&\ arquivo\_indice);}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ MONITORA\_LOGS\_HPP\_}}
+
+\end{DoxyCode}

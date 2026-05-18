@@ -1,0 +1,690 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de Monitoramento de Logs: Referência ao ficheiro monitora_logs.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de Monitoramento de Logs<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Merge e ordenacao cronologica de arquivos de log</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Localizar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a> &#124;
+<a href="#func-members">Funções</a> &#124;
+<a href="#var-members">Variáveis</a>  </div>
+  <div class="headertitle"><div class="title">Referência ao ficheiro monitora_logs.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="monitora__logs_8hpp_source.html">./monitora_logs.hpp</a>&quot;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;regex&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Diagrama de dependências de inclusão para monitora_logs.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="monitora__logs_8cpp__incl.png" border="0" usemap="#amonitora__logs_8cpp" alt=""/></div>
+<map name="amonitora__logs_8cpp" id="amonitora__logs_8cpp">
+<area shape="rect" title=" " alt="" coords="141,5,284,31"/>
+<area shape="rect" href="monitora__logs_8hpp.html" title=" " alt="" coords="24,79,175,104"/>
+<area shape="poly" title=" " alt="" coords="196,33,131,74,128,69,193,28"/>
+<area shape="rect" title=" " alt="" coords="21,152,79,177"/>
+<area shape="poly" title=" " alt="" coords="141,23,107,28,71,39,39,56,14,80,8,94,11,110,30,140,26,143,6,112,3,94,9,77,36,51,69,34,105,23,141,17"/>
+<area shape="rect" title=" " alt="" coords="117,152,180,177"/>
+<area shape="poly" title=" " alt="" coords="213,32,204,65,190,105,168,142,163,139,185,103,199,64,208,31"/>
+<area shape="rect" title=" " alt="" coords="251,79,324,104"/>
+<area shape="poly" title=" " alt="" coords="227,29,267,67,263,71,223,33"/>
+<area shape="rect" title=" " alt="" coords="349,79,407,104"/>
+<area shape="poly" title=" " alt="" coords="240,28,340,71,338,76,238,33"/>
+<area shape="poly" title=" " alt="" coords="93,106,68,142,64,139,89,103"/>
+<area shape="poly" title=" " alt="" coords="110,103,135,139,131,142,105,106"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structComponentesLog.html">ComponentesLog</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:ab7e9eb446f2dd6eb0ddbb42626ffcc25" id="r_ab7e9eb446f2dd6eb0ddbb42626ffcc25"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#ab7e9eb446f2dd6eb0ddbb42626ffcc25">ler_linhas_arquivo</a> (const std::string &amp;caminho)</td></tr>
+<tr class="separator:ab7e9eb446f2dd6eb0ddbb42626ffcc25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a30681285a938aca3e61eaad519910b" id="r_a9a30681285a938aca3e61eaad519910b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a9a30681285a938aca3e61eaad519910b">escrever_linhas_arquivo</a> (const std::string &amp;caminho, const std::vector&lt; std::string &gt; &amp;linhas)</td></tr>
+<tr class="separator:a9a30681285a938aca3e61eaad519910b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7835556c3be2d10281bfef48162effb4" id="r_a7835556c3be2d10281bfef48162effb4"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a7835556c3be2d10281bfef48162effb4">mapear_linha_log</a> (const std::string &amp;linha, <a class="el" href="structComponentesLog.html">ComponentesLog</a> *componentes)</td></tr>
+<tr class="separator:a7835556c3be2d10281bfef48162effb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0cd69e8da955d91f1a423dd34c97e124" id="r_a0cd69e8da955d91f1a423dd34c97e124"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a0cd69e8da955d91f1a423dd34c97e124">linha_valida_completa</a> (const std::string &amp;linha)</td></tr>
+<tr class="separator:a0cd69e8da955d91f1a423dd34c97e124"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5f06ac7dae979e1b695ba43e04abac3" id="r_af5f06ac7dae979e1b695ba43e04abac3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#af5f06ac7dae979e1b695ba43e04abac3">ler_indice_logs</a> (const std::string &amp;nome_arquivo)</td></tr>
+<tr class="memdesc:af5f06ac7dae979e1b695ba43e04abac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: ler_indice_logs.  <br /></td></tr>
+<tr class="separator:af5f06ac7dae979e1b695ba43e04abac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff900aa529cd54ac03d6ace5989e19bf" id="r_aff900aa529cd54ac03d6ace5989e19bf"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#aff900aa529cd54ac03d6ace5989e19bf">ler_log</a> (const std::string &amp;nome_log)</td></tr>
+<tr class="memdesc:aff900aa529cd54ac03d6ace5989e19bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: ler_log.  <br /></td></tr>
+<tr class="separator:aff900aa529cd54ac03d6ace5989e19bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac27ca098570cde7420ecbd578a03bd1d" id="r_ac27ca098570cde7420ecbd578a03bd1d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#ac27ca098570cde7420ecbd578a03bd1d">validar_formato_linha</a> (const std::string &amp;linha)</td></tr>
+<tr class="memdesc:ac27ca098570cde7420ecbd578a03bd1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: validar_formato_linha.  <br /></td></tr>
+<tr class="separator:ac27ca098570cde7420ecbd578a03bd1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a462a04cc8c04ee9cc953e4e478a00ab5" id="r_a462a04cc8c04ee9cc953e4e478a00ab5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a462a04cc8c04ee9cc953e4e478a00ab5">validar_data</a> (int dia, int mes, int ano)</td></tr>
+<tr class="memdesc:a462a04cc8c04ee9cc953e4e478a00ab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: validar_data.  <br /></td></tr>
+<tr class="separator:a462a04cc8c04ee9cc953e4e478a00ab5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf2ead47bdc01d2f5e1f880aa6d18549" id="r_adf2ead47bdc01d2f5e1f880aa6d18549"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#adf2ead47bdc01d2f5e1f880aa6d18549">validar_hora</a> (int hora, int minuto, int segundo)</td></tr>
+<tr class="memdesc:adf2ead47bdc01d2f5e1f880aa6d18549"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: validar_hora.  <br /></td></tr>
+<tr class="separator:adf2ead47bdc01d2f5e1f880aa6d18549"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6692e343e07c8fafed94a3729bb866bf" id="r_a6692e343e07c8fafed94a3729bb866bf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a6692e343e07c8fafed94a3729bb866bf">valida_string_info</a> (const std::string &amp;string_info)</td></tr>
+<tr class="memdesc:a6692e343e07c8fafed94a3729bb866bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: valida_string_info.  <br /></td></tr>
+<tr class="separator:a6692e343e07c8fafed94a3729bb866bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad57413553145967ac8cad6ebfb170a59" id="r_ad57413553145967ac8cad6ebfb170a59"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#ad57413553145967ac8cad6ebfb170a59">arquivo_existe</a> (const std::string &amp;caminho)</td></tr>
+<tr class="memdesc:ad57413553145967ac8cad6ebfb170a59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: arquivo_existe.  <br /></td></tr>
+<tr class="separator:ad57413553145967ac8cad6ebfb170a59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaee3fe23536e540d5c01a48d87919443" id="r_aaee3fe23536e540d5c01a48d87919443"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#aaee3fe23536e540d5c01a48d87919443">criar_destino_se_nao_existir</a> (const std::string &amp;caminho)</td></tr>
+<tr class="memdesc:aaee3fe23536e540d5c01a48d87919443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: criar_destino_se_nao_existir.  <br /></td></tr>
+<tr class="separator:aaee3fe23536e540d5c01a48d87919443"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83e52f2b7f6befc43f39a6dcaba3bdf2" id="r_a83e52f2b7f6befc43f39a6dcaba3bdf2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a83e52f2b7f6befc43f39a6dcaba3bdf2">veio_antes</a> (const std::string &amp;linha1, const std::string &amp;linha2)</td></tr>
+<tr class="memdesc:a83e52f2b7f6befc43f39a6dcaba3bdf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: veio_antes.  <br /></td></tr>
+<tr class="separator:a83e52f2b7f6befc43f39a6dcaba3bdf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fc7fd3ab95660454abfaecc6a3ae4a2" id="r_a2fc7fd3ab95660454abfaecc6a3ae4a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a2fc7fd3ab95660454abfaecc6a3ae4a2">inserir_linha_ordenada</a> (const std::string &amp;caminho_destino, const std::string &amp;nova_linha)</td></tr>
+<tr class="memdesc:a2fc7fd3ab95660454abfaecc6a3ae4a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: inserir_linha_ordenada.  <br /></td></tr>
+<tr class="separator:a2fc7fd3ab95660454abfaecc6a3ae4a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ec14554fad6cb2490edf1d194bb79fe" id="r_a3ec14554fad6cb2490edf1d194bb79fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#a3ec14554fad6cb2490edf1d194bb79fe">processar_todos_os_logs</a> (const std::string &amp;arquivo_indice)</td></tr>
+<tr class="memdesc:a3ec14554fad6cb2490edf1d194bb79fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Função: processar_todos_os_logs.  <br /></td></tr>
+<tr class="separator:a3ec14554fad6cb2490edf1d194bb79fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:afe702f5ac9571f24eea6510f2223d24d" id="r_afe702f5ac9571f24eea6510f2223d24d"><td class="memItemLeft" align="right" valign="top">static constexpr char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="monitora__logs_8cpp.html#afe702f5ac9571f24eea6510f2223d24d">kLogRegexPattern</a> []</td></tr>
+<tr class="separator:afe702f5ac9571f24eea6510f2223d24d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Documentação das funções</h2>
+<a id="ad57413553145967ac8cad6ebfb170a59" name="ad57413553145967ac8cad6ebfb170a59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad57413553145967ac8cad6ebfb170a59">&#9670;&#160;</a></span>arquivo_existe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool arquivo_existe </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caminho</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: arquivo_existe. </p>
+<p>Descrição: Verifica a existência de um arquivo no sistema de arquivos.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">caminho</td><td>string contendo o caminho do arquivo a ser verificado. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se o arquivo existir e puder ser aberto, e false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!caminho.empty() </dd></dl>
+
+</div>
+</div>
+<a id="aaee3fe23536e540d5c01a48d87919443" name="aaee3fe23536e540d5c01a48d87919443"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaee3fe23536e540d5c01a48d87919443">&#9670;&#160;</a></span>criar_destino_se_nao_existir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void criar_destino_se_nao_existir </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caminho</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: criar_destino_se_nao_existir. </p>
+<p>Descrição: Cria um arquivo vazio de destino se ele ainda não existir.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">caminho</td><td>string contendo o caminho do arquivo a ser criado caso não exista.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!caminho.empty() </dd></dl>
+
+</div>
+</div>
+<a id="a9a30681285a938aca3e61eaad519910b" name="a9a30681285a938aca3e61eaad519910b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a30681285a938aca3e61eaad519910b">&#9670;&#160;</a></span>escrever_linhas_arquivo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void escrever_linhas_arquivo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caminho</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>linhas</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2fc7fd3ab95660454abfaecc6a3ae4a2" name="a2fc7fd3ab95660454abfaecc6a3ae4a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fc7fd3ab95660454abfaecc6a3ae4a2">&#9670;&#160;</a></span>inserir_linha_ordenada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inserir_linha_ordenada </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caminho_destino</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>nova_linha</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: inserir_linha_ordenada. </p>
+<p>Descrição: Gerencia a inserção de uma nova linha de log no arquivo de destino de forma ordenada. Lê os dados existentes para a memória (cache), avalia a cronologia e escreve de volta.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">caminho_destino</td><td>caminho do arquivo total_logX.txt. </td></tr>
+    <tr><td class="paramname">nova_linha</td><td>a linha de log validada que será inserida.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!caminho_destino.empty() &amp;&amp; !nova_linha.empty() </dd></dl>
+
+</div>
+</div>
+<a id="af5f06ac7dae979e1b695ba43e04abac3" name="af5f06ac7dae979e1b695ba43e04abac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5f06ac7dae979e1b695ba43e04abac3">&#9670;&#160;</a></span>ler_indice_logs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; ler_indice_logs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>nome_arquivo</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: ler_indice_logs. </p>
+<p>Descrição: Lê o arquivo mestre de configuração e retorna uma lista com os caminhos dos arquivos de log que devem ser monitorados.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nome_arquivo</td><td>string contendo o caminho do arquivo mestre (ex: "logs.txt"). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Um std::vector de strings, onde cada elemento é uma linha do arquivo lido. Retorna um vetor vazio se o arquivo não existir.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!nome_arquivo.empty() </dd></dl>
+
+</div>
+</div>
+<a id="ab7e9eb446f2dd6eb0ddbb42626ffcc25" name="ab7e9eb446f2dd6eb0ddbb42626ffcc25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7e9eb446f2dd6eb0ddbb42626ffcc25">&#9670;&#160;</a></span>ler_linhas_arquivo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::vector&lt; std::string &gt; ler_linhas_arquivo </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>caminho</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff900aa529cd54ac03d6ace5989e19bf" name="aff900aa529cd54ac03d6ace5989e19bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff900aa529cd54ac03d6ace5989e19bf">&#9670;&#160;</a></span>ler_log()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; ler_log </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>nome_log</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: ler_log. </p>
+<p>Descrição: Lê o arquivo do log e retorna uma lista com as linhas de log.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nome_log</td><td>string contendo o caminho do arquivo de logs (ex: "log1.txt"). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Um std::vector de strings, onde cada elemento é uma linha do arquivo lido. Retorna um vetor vazio se o arquivo não existir.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!nome_log.empty() </dd></dl>
+
+</div>
+</div>
+<a id="a0cd69e8da955d91f1a423dd34c97e124" name="a0cd69e8da955d91f1a423dd34c97e124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cd69e8da955d91f1a423dd34c97e124">&#9670;&#160;</a></span>linha_valida_completa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool linha_valida_completa </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>linha</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7835556c3be2d10281bfef48162effb4" name="a7835556c3be2d10281bfef48162effb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7835556c3be2d10281bfef48162effb4">&#9670;&#160;</a></span>mapear_linha_log()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool mapear_linha_log </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>linha</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structComponentesLog.html">ComponentesLog</a> *&#160;</td>
+          <td class="paramname"><em>componentes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ec14554fad6cb2490edf1d194bb79fe" name="a3ec14554fad6cb2490edf1d194bb79fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ec14554fad6cb2490edf1d194bb79fe">&#9670;&#160;</a></span>processar_todos_os_logs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void processar_todos_os_logs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>arquivo_indice</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: processar_todos_os_logs. </p>
+<p>Descrição: Função principal. Lê o arquivo de índice, itera sobre cada arquivo de log listado, processa as linhas válidas e as insere de forma ordenada nos respectivos arquivos de destino (prefixo "total_").</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">arquivo_indice</td><td>string contendo o caminho do arquivo com a lista de logs.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!arquivo_indice.empty() </dd></dl>
+
+</div>
+</div>
+<a id="a6692e343e07c8fafed94a3729bb866bf" name="a6692e343e07c8fafed94a3729bb866bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6692e343e07c8fafed94a3729bb866bf">&#9670;&#160;</a></span>valida_string_info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool valida_string_info </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>string_info</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: valida_string_info. </p>
+<p>Descrição: Verifica se a string analisada tem tamanho menor ou igual a 100 caracteres.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">string_info</td><td>string analisada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se a string for menor ou igual a 100, false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!string_info.empty() </dd></dl>
+
+</div>
+</div>
+<a id="a462a04cc8c04ee9cc953e4e478a00ab5" name="a462a04cc8c04ee9cc953e4e478a00ab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a462a04cc8c04ee9cc953e4e478a00ab5">&#9670;&#160;</a></span>validar_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool validar_data </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dia</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ano</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: validar_data. </p>
+<p>Descrição: Verifica se uma combinação de dia, mês e ano forma uma data válida no calendário. Leva em consideração os limites de dias de cada mês (ex: meses de 30 ou 31 dias).</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dia</td><td>número inteiro representando o dia. </td></tr>
+    <tr><td class="paramname">mes</td><td>número inteiro representando o mês. </td></tr>
+    <tr><td class="paramname">ano</td><td>número inteiro representando o ano. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se a data for logicamente válida, e false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>ano &gt; 0 </dd></dl>
+
+</div>
+</div>
+<a id="ac27ca098570cde7420ecbd578a03bd1d" name="ac27ca098570cde7420ecbd578a03bd1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac27ca098570cde7420ecbd578a03bd1d">&#9670;&#160;</a></span>validar_formato_linha()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool validar_formato_linha </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>linha</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: validar_formato_linha. </p>
+<p>Descrição: Verifica se a string fornecida obedece à expressão regular. A linha deve conter uma data válida, hora válida e uma string de até 100 caracteres.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">linha</td><td>referência constante para a string da linha a ser validada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se a linha estiver no formato correto, e false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!linha.empty() </dd></dl>
+
+</div>
+</div>
+<a id="adf2ead47bdc01d2f5e1f880aa6d18549" name="adf2ead47bdc01d2f5e1f880aa6d18549"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf2ead47bdc01d2f5e1f880aa6d18549">&#9670;&#160;</a></span>validar_hora()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool validar_hora </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>hora</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>minuto</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>segundo</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: validar_hora. </p>
+<p>Descrição: Verifica se uma combinação de hora, minuto e segundo forma uma hora válida.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hora</td><td>número inteiro representando a hora. </td></tr>
+    <tr><td class="paramname">minuto</td><td>número inteiro representando o minuto. </td></tr>
+    <tr><td class="paramname">segundo</td><td>número inteiro representando o segundo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se a hora for logicamente válida, e false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>hora &gt;= 0 &amp;&amp; minuto &gt;= 0 &amp;&amp; segundo &gt;= 0 </dd></dl>
+
+</div>
+</div>
+<a id="a83e52f2b7f6befc43f39a6dcaba3bdf2" name="a83e52f2b7f6befc43f39a6dcaba3bdf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83e52f2b7f6befc43f39a6dcaba3bdf2">&#9670;&#160;</a></span>veio_antes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool veio_antes </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>linha1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>linha2</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função: veio_antes. </p>
+<p>Descrição: Compara duas linhas de log válidas e determina se a primeira cronologicamente aconteceu antes da segunda.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">linha1</td><td>primeira linha de log a ser comparada. </td></tr>
+    <tr><td class="paramname">linha2</td><td>segunda linha de log a ser comparada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se a linha1 for mais antiga que a linha2, e false caso contrário.</dd></dl>
+<dl class="section pre"><dt>Precondição</dt><dd>!linha1.empty() &amp;&amp; !linha2.empty() </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Documentação das variáveis</h2>
+<a id="afe702f5ac9571f24eea6510f2223d24d" name="afe702f5ac9571f24eea6510f2223d24d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe702f5ac9571f24eea6510f2223d24d">&#9670;&#160;</a></span>kLogRegexPattern</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr char kLogRegexPattern[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">=</div>
+<div class="line">    R<span class="stringliteral">&quot;(^([0-2]?[0-9]|3[01])/([0]?[1-9]|1[0-2])/([0-9]{4})\s+([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\s+(.{1,100})$)&quot;</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

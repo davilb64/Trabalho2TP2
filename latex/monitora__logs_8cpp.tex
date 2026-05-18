@@ -1,0 +1,356 @@
+\doxysection{Referência ao ficheiro monitora\+\_\+logs.\+cpp}
+\hypertarget{monitora__logs_8cpp}{}\label{monitora__logs_8cpp}\index{monitora\_logs.cpp@{monitora\_logs.cpp}}
+{\ttfamily \#include "{}./monitora\+\_\+logs.\+hpp"{}}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$regex$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Diagrama de dependências de inclusão para monitora\+\_\+logs.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{monitora__logs_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Componentes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structComponentesLog}{Componentes\+Log}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+static std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{monitora__logs_8cpp_ab7e9eb446f2dd6eb0ddbb42626ffcc25}{ler\+\_\+linhas\+\_\+arquivo}} (const std\+::string \&caminho)
+\item 
+static void \mbox{\hyperlink{monitora__logs_8cpp_a9a30681285a938aca3e61eaad519910b}{escrever\+\_\+linhas\+\_\+arquivo}} (const std\+::string \&caminho, const std\+::vector$<$ std\+::string $>$ \&linhas)
+\item 
+static bool \mbox{\hyperlink{monitora__logs_8cpp_a7835556c3be2d10281bfef48162effb4}{mapear\+\_\+linha\+\_\+log}} (const std\+::string \&linha, \mbox{\hyperlink{structComponentesLog}{Componentes\+Log}} \texorpdfstring{$\ast$}{*}componentes)
+\item 
+static bool \mbox{\hyperlink{monitora__logs_8cpp_a0cd69e8da955d91f1a423dd34c97e124}{linha\+\_\+valida\+\_\+completa}} (const std\+::string \&linha)
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{monitora__logs_8cpp_af5f06ac7dae979e1b695ba43e04abac3}{ler\+\_\+indice\+\_\+logs}} (const std\+::string \&nome\+\_\+arquivo)
+\begin{DoxyCompactList}\small\item\em Função\+: ler\+\_\+indice\+\_\+logs. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{monitora__logs_8cpp_aff900aa529cd54ac03d6ace5989e19bf}{ler\+\_\+log}} (const std\+::string \&nome\+\_\+log)
+\begin{DoxyCompactList}\small\item\em Função\+: ler\+\_\+log. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_ac27ca098570cde7420ecbd578a03bd1d}{validar\+\_\+formato\+\_\+linha}} (const std\+::string \&linha)
+\begin{DoxyCompactList}\small\item\em Função\+: validar\+\_\+formato\+\_\+linha. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_a462a04cc8c04ee9cc953e4e478a00ab5}{validar\+\_\+data}} (int dia, int mes, int ano)
+\begin{DoxyCompactList}\small\item\em Função\+: validar\+\_\+data. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_adf2ead47bdc01d2f5e1f880aa6d18549}{validar\+\_\+hora}} (int hora, int minuto, int segundo)
+\begin{DoxyCompactList}\small\item\em Função\+: validar\+\_\+hora. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_a6692e343e07c8fafed94a3729bb866bf}{valida\+\_\+string\+\_\+info}} (const std\+::string \&string\+\_\+info)
+\begin{DoxyCompactList}\small\item\em Função\+: valida\+\_\+string\+\_\+info. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_ad57413553145967ac8cad6ebfb170a59}{arquivo\+\_\+existe}} (const std\+::string \&caminho)
+\begin{DoxyCompactList}\small\item\em Função\+: arquivo\+\_\+existe. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{monitora__logs_8cpp_aaee3fe23536e540d5c01a48d87919443}{criar\+\_\+destino\+\_\+se\+\_\+nao\+\_\+existir}} (const std\+::string \&caminho)
+\begin{DoxyCompactList}\small\item\em Função\+: criar\+\_\+destino\+\_\+se\+\_\+nao\+\_\+existir. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{monitora__logs_8cpp_a83e52f2b7f6befc43f39a6dcaba3bdf2}{veio\+\_\+antes}} (const std\+::string \&linha1, const std\+::string \&linha2)
+\begin{DoxyCompactList}\small\item\em Função\+: veio\+\_\+antes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{monitora__logs_8cpp_a2fc7fd3ab95660454abfaecc6a3ae4a2}{inserir\+\_\+linha\+\_\+ordenada}} (const std\+::string \&caminho\+\_\+destino, const std\+::string \&nova\+\_\+linha)
+\begin{DoxyCompactList}\small\item\em Função\+: inserir\+\_\+linha\+\_\+ordenada. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{monitora__logs_8cpp_a3ec14554fad6cb2490edf1d194bb79fe}{processar\+\_\+todos\+\_\+os\+\_\+logs}} (const std\+::string \&arquivo\+\_\+indice)
+\begin{DoxyCompactList}\small\item\em Função\+: processar\+\_\+todos\+\_\+os\+\_\+logs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variáveis}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr char \mbox{\hyperlink{monitora__logs_8cpp_afe702f5ac9571f24eea6510f2223d24d}{k\+Log\+Regex\+Pattern}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentação das funções}
+\Hypertarget{monitora__logs_8cpp_ad57413553145967ac8cad6ebfb170a59}\label{monitora__logs_8cpp_ad57413553145967ac8cad6ebfb170a59} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!arquivo\_existe@{arquivo\_existe}}
+\index{arquivo\_existe@{arquivo\_existe}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{arquivo\_existe()}{arquivo\_existe()}}
+{\footnotesize\ttfamily bool arquivo\+\_\+existe (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{caminho }\end{DoxyParamCaption})}
+
+
+
+Função\+: arquivo\+\_\+existe. 
+
+Descrição\+: Verifica a existência de um arquivo no sistema de arquivos.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em caminho} & string contendo o caminho do arquivo a ser verificado. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se o arquivo existir e puder ser aberto, e false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!caminho.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_aaee3fe23536e540d5c01a48d87919443}\label{monitora__logs_8cpp_aaee3fe23536e540d5c01a48d87919443} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!criar\_destino\_se\_nao\_existir@{criar\_destino\_se\_nao\_existir}}
+\index{criar\_destino\_se\_nao\_existir@{criar\_destino\_se\_nao\_existir}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{criar\_destino\_se\_nao\_existir()}{criar\_destino\_se\_nao\_existir()}}
+{\footnotesize\ttfamily void criar\+\_\+destino\+\_\+se\+\_\+nao\+\_\+existir (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{caminho }\end{DoxyParamCaption})}
+
+
+
+Função\+: criar\+\_\+destino\+\_\+se\+\_\+nao\+\_\+existir. 
+
+Descrição\+: Cria um arquivo vazio de destino se ele ainda não existir.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em caminho} & string contendo o caminho do arquivo a ser criado caso não exista.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondição}
+!caminho.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_a9a30681285a938aca3e61eaad519910b}\label{monitora__logs_8cpp_a9a30681285a938aca3e61eaad519910b} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!escrever\_linhas\_arquivo@{escrever\_linhas\_arquivo}}
+\index{escrever\_linhas\_arquivo@{escrever\_linhas\_arquivo}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{escrever\_linhas\_arquivo()}{escrever\_linhas\_arquivo()}}
+{\footnotesize\ttfamily static void escrever\+\_\+linhas\+\_\+arquivo (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{caminho,  }\item[{const std\+::vector$<$ std\+::string $>$ \&}]{linhas }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{monitora__logs_8cpp_a2fc7fd3ab95660454abfaecc6a3ae4a2}\label{monitora__logs_8cpp_a2fc7fd3ab95660454abfaecc6a3ae4a2} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!inserir\_linha\_ordenada@{inserir\_linha\_ordenada}}
+\index{inserir\_linha\_ordenada@{inserir\_linha\_ordenada}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{inserir\_linha\_ordenada()}{inserir\_linha\_ordenada()}}
+{\footnotesize\ttfamily void inserir\+\_\+linha\+\_\+ordenada (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{caminho\+\_\+destino,  }\item[{const std\+::string \&}]{nova\+\_\+linha }\end{DoxyParamCaption})}
+
+
+
+Função\+: inserir\+\_\+linha\+\_\+ordenada. 
+
+Descrição\+: Gerencia a inserção de uma nova linha de log no arquivo de destino de forma ordenada. Lê os dados existentes para a memória (cache), avalia a cronologia e escreve de volta.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em caminho\+\_\+destino} & caminho do arquivo total\+\_\+log\+X.\+txt. \\
+\hline
+{\em nova\+\_\+linha} & a linha de log validada que será inserida.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondição}
+!caminho\+\_\+destino.empty() \&\& !nova\+\_\+linha.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_af5f06ac7dae979e1b695ba43e04abac3}\label{monitora__logs_8cpp_af5f06ac7dae979e1b695ba43e04abac3} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!ler\_indice\_logs@{ler\_indice\_logs}}
+\index{ler\_indice\_logs@{ler\_indice\_logs}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{ler\_indice\_logs()}{ler\_indice\_logs()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::string $>$ ler\+\_\+indice\+\_\+logs (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{nome\+\_\+arquivo }\end{DoxyParamCaption})}
+
+
+
+Função\+: ler\+\_\+indice\+\_\+logs. 
+
+Descrição\+: Lê o arquivo mestre de configuração e retorna uma lista com os caminhos dos arquivos de log que devem ser monitorados.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em nome\+\_\+arquivo} & string contendo o caminho do arquivo mestre (ex\+: "{}logs.\+txt"{}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Um std\+::vector de strings, onde cada elemento é uma linha do arquivo lido. Retorna um vetor vazio se o arquivo não existir.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!nome\+\_\+arquivo.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_ab7e9eb446f2dd6eb0ddbb42626ffcc25}\label{monitora__logs_8cpp_ab7e9eb446f2dd6eb0ddbb42626ffcc25} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!ler\_linhas\_arquivo@{ler\_linhas\_arquivo}}
+\index{ler\_linhas\_arquivo@{ler\_linhas\_arquivo}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{ler\_linhas\_arquivo()}{ler\_linhas\_arquivo()}}
+{\footnotesize\ttfamily static std\+::vector$<$ std\+::string $>$ ler\+\_\+linhas\+\_\+arquivo (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{caminho }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{monitora__logs_8cpp_aff900aa529cd54ac03d6ace5989e19bf}\label{monitora__logs_8cpp_aff900aa529cd54ac03d6ace5989e19bf} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!ler\_log@{ler\_log}}
+\index{ler\_log@{ler\_log}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{ler\_log()}{ler\_log()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::string $>$ ler\+\_\+log (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{nome\+\_\+log }\end{DoxyParamCaption})}
+
+
+
+Função\+: ler\+\_\+log. 
+
+Descrição\+: Lê o arquivo do log e retorna uma lista com as linhas de log.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em nome\+\_\+log} & string contendo o caminho do arquivo de logs (ex\+: "{}log1.\+txt"{}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+Um std\+::vector de strings, onde cada elemento é uma linha do arquivo lido. Retorna um vetor vazio se o arquivo não existir.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!nome\+\_\+log.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_a0cd69e8da955d91f1a423dd34c97e124}\label{monitora__logs_8cpp_a0cd69e8da955d91f1a423dd34c97e124} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!linha\_valida\_completa@{linha\_valida\_completa}}
+\index{linha\_valida\_completa@{linha\_valida\_completa}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{linha\_valida\_completa()}{linha\_valida\_completa()}}
+{\footnotesize\ttfamily static bool linha\+\_\+valida\+\_\+completa (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{linha }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{monitora__logs_8cpp_a7835556c3be2d10281bfef48162effb4}\label{monitora__logs_8cpp_a7835556c3be2d10281bfef48162effb4} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!mapear\_linha\_log@{mapear\_linha\_log}}
+\index{mapear\_linha\_log@{mapear\_linha\_log}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{mapear\_linha\_log()}{mapear\_linha\_log()}}
+{\footnotesize\ttfamily static bool mapear\+\_\+linha\+\_\+log (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{linha,  }\item[{\mbox{\hyperlink{structComponentesLog}{Componentes\+Log}} \texorpdfstring{$\ast$}{*}}]{componentes }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{monitora__logs_8cpp_a3ec14554fad6cb2490edf1d194bb79fe}\label{monitora__logs_8cpp_a3ec14554fad6cb2490edf1d194bb79fe} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!processar\_todos\_os\_logs@{processar\_todos\_os\_logs}}
+\index{processar\_todos\_os\_logs@{processar\_todos\_os\_logs}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{processar\_todos\_os\_logs()}{processar\_todos\_os\_logs()}}
+{\footnotesize\ttfamily void processar\+\_\+todos\+\_\+os\+\_\+logs (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{arquivo\+\_\+indice }\end{DoxyParamCaption})}
+
+
+
+Função\+: processar\+\_\+todos\+\_\+os\+\_\+logs. 
+
+Descrição\+: Função principal. Lê o arquivo de índice, itera sobre cada arquivo de log listado, processa as linhas válidas e as insere de forma ordenada nos respectivos arquivos de destino (prefixo "{}total\+\_\+"{}).
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em arquivo\+\_\+indice} & string contendo o caminho do arquivo com a lista de logs.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondição}
+!arquivo\+\_\+indice.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_a6692e343e07c8fafed94a3729bb866bf}\label{monitora__logs_8cpp_a6692e343e07c8fafed94a3729bb866bf} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!valida\_string\_info@{valida\_string\_info}}
+\index{valida\_string\_info@{valida\_string\_info}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{valida\_string\_info()}{valida\_string\_info()}}
+{\footnotesize\ttfamily bool valida\+\_\+string\+\_\+info (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{string\+\_\+info }\end{DoxyParamCaption})}
+
+
+
+Função\+: valida\+\_\+string\+\_\+info. 
+
+Descrição\+: Verifica se a string analisada tem tamanho menor ou igual a 100 caracteres.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em string\+\_\+info} & string analisada. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se a string for menor ou igual a 100, false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!string\+\_\+info.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_a462a04cc8c04ee9cc953e4e478a00ab5}\label{monitora__logs_8cpp_a462a04cc8c04ee9cc953e4e478a00ab5} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!validar\_data@{validar\_data}}
+\index{validar\_data@{validar\_data}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{validar\_data()}{validar\_data()}}
+{\footnotesize\ttfamily bool validar\+\_\+data (\begin{DoxyParamCaption}\item[{int}]{dia,  }\item[{int}]{mes,  }\item[{int}]{ano }\end{DoxyParamCaption})}
+
+
+
+Função\+: validar\+\_\+data. 
+
+Descrição\+: Verifica se uma combinação de dia, mês e ano forma uma data válida no calendário. Leva em consideração os limites de dias de cada mês (ex\+: meses de 30 ou 31 dias).
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em dia} & número inteiro representando o dia. \\
+\hline
+{\em mes} & número inteiro representando o mês. \\
+\hline
+{\em ano} & número inteiro representando o ano. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se a data for logicamente válida, e false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+ano \texorpdfstring{$>$}{>} 0 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_ac27ca098570cde7420ecbd578a03bd1d}\label{monitora__logs_8cpp_ac27ca098570cde7420ecbd578a03bd1d} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!validar\_formato\_linha@{validar\_formato\_linha}}
+\index{validar\_formato\_linha@{validar\_formato\_linha}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{validar\_formato\_linha()}{validar\_formato\_linha()}}
+{\footnotesize\ttfamily bool validar\+\_\+formato\+\_\+linha (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{linha }\end{DoxyParamCaption})}
+
+
+
+Função\+: validar\+\_\+formato\+\_\+linha. 
+
+Descrição\+: Verifica se a string fornecida obedece à expressão regular. A linha deve conter uma data válida, hora válida e uma string de até 100 caracteres.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em linha} & referência constante para a string da linha a ser validada. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se a linha estiver no formato correto, e false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!linha.empty() 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_adf2ead47bdc01d2f5e1f880aa6d18549}\label{monitora__logs_8cpp_adf2ead47bdc01d2f5e1f880aa6d18549} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!validar\_hora@{validar\_hora}}
+\index{validar\_hora@{validar\_hora}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{validar\_hora()}{validar\_hora()}}
+{\footnotesize\ttfamily bool validar\+\_\+hora (\begin{DoxyParamCaption}\item[{int}]{hora,  }\item[{int}]{minuto,  }\item[{int}]{segundo }\end{DoxyParamCaption})}
+
+
+
+Função\+: validar\+\_\+hora. 
+
+Descrição\+: Verifica se uma combinação de hora, minuto e segundo forma uma hora válida.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em hora} & número inteiro representando a hora. \\
+\hline
+{\em minuto} & número inteiro representando o minuto. \\
+\hline
+{\em segundo} & número inteiro representando o segundo. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se a hora for logicamente válida, e false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+hora \texorpdfstring{$>$}{>}= 0 \&\& minuto \texorpdfstring{$>$}{>}= 0 \&\& segundo \texorpdfstring{$>$}{>}= 0 
+\end{DoxyPrecond}
+\Hypertarget{monitora__logs_8cpp_a83e52f2b7f6befc43f39a6dcaba3bdf2}\label{monitora__logs_8cpp_a83e52f2b7f6befc43f39a6dcaba3bdf2} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!veio\_antes@{veio\_antes}}
+\index{veio\_antes@{veio\_antes}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{veio\_antes()}{veio\_antes()}}
+{\footnotesize\ttfamily bool veio\+\_\+antes (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{linha1,  }\item[{const std\+::string \&}]{linha2 }\end{DoxyParamCaption})}
+
+
+
+Função\+: veio\+\_\+antes. 
+
+Descrição\+: Compara duas linhas de log válidas e determina se a primeira cronologicamente aconteceu antes da segunda.
+
+
+\begin{DoxyParams}{Parâmetros}
+{\em linha1} & primeira linha de log a ser comparada. \\
+\hline
+{\em linha2} & segunda linha de log a ser comparada. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+true se a linha1 for mais antiga que a linha2, e false caso contrário.
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondição}
+!linha1.empty() \&\& !linha2.empty() 
+\end{DoxyPrecond}
+
+
+\doxysubsection{Documentação das variáveis}
+\Hypertarget{monitora__logs_8cpp_afe702f5ac9571f24eea6510f2223d24d}\label{monitora__logs_8cpp_afe702f5ac9571f24eea6510f2223d24d} 
+\index{monitora\_logs.cpp@{monitora\_logs.cpp}!kLogRegexPattern@{kLogRegexPattern}}
+\index{kLogRegexPattern@{kLogRegexPattern}!monitora\_logs.cpp@{monitora\_logs.cpp}}
+\doxysubsubsection{\texorpdfstring{kLogRegexPattern}{kLogRegexPattern}}
+{\footnotesize\ttfamily constexpr char k\+Log\+Regex\+Pattern\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ R\textcolor{stringliteral}{"{}(\string^([0-\/2]?[0-\/9]|3[01])/([0]?[1-\/9]|1[0-\/2])/([0-\/9]\{4\})\(\backslash\)s+([01]?[0-\/9]|2[0-\/3]):([0-\/5][0-\/9]):([0-\/5][0-\/9])\(\backslash\)s+(.\{1,100\})\$)"{}}}
+
+\end{DoxyCode}

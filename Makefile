@@ -1,7 +1,7 @@
 # Variáveis de compilação
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall
-COVERAGE_FLAGS =
+COVERAGE_FLAGS = -ftest-coverage -fprofile-arcs
 GTEST_FLAGS = -lgtest -lgtest_main -pthread
 
 # Arquivos
@@ -54,7 +54,9 @@ valgrind: $(EXEC_TEST)
 # gcov
 gcov: $(EXEC_TEST)
 	./$(EXEC_TEST)
-	gcov $(SRC)
+	@echo "\n--- COBERTURA DO CODIGO ---"
+	@gcov $(SRC) | grep -A 2 "'monitora_logs.cpp'"
+	@echo "-------------------------------"
 
 # debug pelo gdb
 debug:
@@ -64,4 +66,4 @@ debug:
 
 # limpa
 clean:
-	rm -rf *.o *.gcno *.gcda *.gcov *.rpt $(EXEC_TEST) $(EXEC_MAIN) html/ latex/ Doxyfile Logs/total_*
+	rm -rf *.o *.gcno *.gcda *.gcov *.rpt $(EXEC_TEST) $(EXEC_MAIN) html/ latex/ Logs/total_*
