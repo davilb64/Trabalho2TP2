@@ -65,3 +65,17 @@ TEST(MonitorLogsTest, AceitaDatasLogicamenteValidas) {
     EXPECT_TRUE(validar_data(30, 4, 2026));
     EXPECT_TRUE(validar_data(28, 2, 2026));
 }
+
+// Teste R6: Valida hora
+TEST(MonitorLogsTest, RejeitaHorasInvalidas) {
+    EXPECT_FALSE(validar_hora(99,99,99));
+    EXPECT_FALSE(validar_hora(12,567,11));
+    EXPECT_FALSE(validar_hora(24,60,60));
+    EXPECT_FALSE(validar_hora(58,99,10));
+}
+
+TEST(MonitorLogsTest, AceitaHorasValidas) {
+    EXPECT_TRUE(validar_hora(23,59,59));
+    EXPECT_TRUE(validar_hora(1,1,1));
+    EXPECT_TRUE(validar_hora(12,12,12));
+}

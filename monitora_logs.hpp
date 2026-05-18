@@ -67,5 +67,20 @@ bool validar_formato_linha(const std::string& linha);
 ******/
 bool validar_data(int dia, int mes, int ano);
 
+/****
+* Função: validar_data
+* Descrição
+* Verifica se uma combinação de hora, minuto e segundo forma uma hora válida.
+* Parâmetros
+* hora - número inteiro representando a hora.
+* minuto - número inteiro representando o minuto.
+* segundo - número inteiro representando o segundo.
+* Valor retornado
+* Retorna true se a hora for logicamente válida, e false caso contrário.
+* Assertiva de entrada
+* hora || minuto || segundo < 0
+******/
+bool validar_hora(int hora, int minuto, int segundo);
+
 
 #endif  // MONITORA_LOGS_HPP_

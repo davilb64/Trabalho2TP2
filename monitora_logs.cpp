@@ -87,3 +87,10 @@ bool validar_data(int dia, int mes, int ano) {
 
     return dia <= limite_dias;
 }
+
+bool validar_hora(int hora, int minuto, int segundo) {
+    if (segundo < 0 || minuto < 0 || hora < 0) { // Assertiva de entrada
+        return false;
+    }
+    return true;
+}
