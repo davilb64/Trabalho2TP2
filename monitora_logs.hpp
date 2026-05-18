@@ -95,4 +95,17 @@ bool validar_hora(int hora, int minuto, int segundo);
 ******/
 bool valida_string_info(const std::string& string_info);
 
+/****
+* Função: arquivo_existe
+* Descrição
+* Verifica a existência de um arquivo no sistema de arquivos.
+* Parâmetros
+* caminho - string contendo o caminho do arquivo a ser verificado.
+* Valor retornado
+* Retorna true se o arquivo existir e puder ser aberto, e false caso contrário.
+* Assertiva de entrada
+* !caminho.empty()
+******/
+bool arquivo_existe(const std::string& caminho);
+
 #endif  // MONITORA_LOGS_HPP_

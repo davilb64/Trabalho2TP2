@@ -142,3 +142,11 @@ bool valida_string_info(const std::string& string_info) {
 
     return string_info.length() <= 100;
 }
+
+bool arquivo_existe(const std::string& caminho) {
+    if (caminho.empty()) {  // Assertiva de entrada
+        return false;
+    }
+
+    return false;
+}

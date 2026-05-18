@@ -111,3 +111,14 @@ TEST(MonitorLogsTest, LerLogIgnoraStringGrande) {
 
     EXPECT_EQ(resultado.size(), 1);
 }
+
+// Teste R8: Verificar se o arquivo de destino existe
+TEST(MonitorLogsTest, DetectaQueDestinoNaoExiste) {
+    bool existe = arquivo_existe("Logs/total_log_inexistente.txt");
+    EXPECT_FALSE(existe);
+}
+
+TEST(MonitorLogsTest, DetectaQueDestinoExiste) {
+    bool existe = arquivo_existe("Logs/logs.txt");
+    EXPECT_TRUE(existe);
+}
