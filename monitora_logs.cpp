@@ -92,5 +92,10 @@ bool validar_hora(int hora, int minuto, int segundo) {
     if (segundo < 0 || minuto < 0 || hora < 0) { // Assertiva de entrada
         return false;
     }
-    return true;
+
+    if (hora <= 23 && minuto <= 59 && segundo <= 59) {
+        return true;
+    } else {
+        return false;
+    }
 }
