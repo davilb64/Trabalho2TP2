@@ -2,4 +2,5 @@
 *.tex linguist-detectable=false
 *.css linguist-detectable=false
 *.js linguist-detectable=false
+*.sty linguist-detectable=false
 
